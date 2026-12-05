@@ -2,7 +2,7 @@
 
 Investigación reproducible sobre tres calendarios de descuentos asignados al azar a hogares conectados a la empresa de agua An Thinh, Vietnam. La pregunta es si una regla sencilla, fijada con información anterior a 2016, puede aumentar el consumo medio de agua entubada entre enero y mayo de 2017 frente a una política uniforme, con el mismo presupuesto de subsidios de 2016.
 
-**Estado:** fuente auditada y muestra principal aceptada. El [protocolo de efectos](docs/02_protocolo_efectos.md) está pendiente de revisión. Aún no se estimaron efectos, no se entrenó una regla y no existe recomendación de política.
+**Estado:** fuente auditada, protocolo de efectos aprobado y evaluación independiente reservada. Aún no se estimaron efectos, no se entrenó una regla y no existe recomendación de política.
 
 ## Fuente y límites
 
@@ -24,6 +24,14 @@ Para repetir exactamente el entorno usado en esta primera ejecución (Python 3.1
 `download.py` verifica las huellas MD5 publicadas por Zenodo. `audit.py` ejecuta comprobaciones de claves, cobertura de meses, brazos y precios; escribe únicamente resultados agregados en [`outputs/audit_summary.json`](outputs/audit_summary.json). Las consultas equivalentes de control están en [`sql/01_auditoria.sql`](sql/01_auditoria.sql). La interpretación de estos controles está en [`docs/01_auditoria_fuente.md`](docs/01_auditoria_fuente.md).
 
 La auditoría se reprodujo desde un clon limpio con el mismo resultado agregado. Ningún dato bruto está bajo seguimiento de Git.
+
+## Partición fijada antes de estimar efectos
+
+```bash
+.venv/bin/python src/split.py
+```
+
+`src/split.py` lee únicamente identificador y brazo, sin consumo ni resultados. Divide por hogares dentro de cada brazo: **1 039 de desarrollo** y **446 de evaluación reservada**. El archivo individual de partición queda en `data/derived/` y se ignora en Git; [`outputs/split_summary.json`](outputs/split_summary.json) publica los tamaños y la huella del reparto. Los primeros efectos se estimarán solo en desarrollo para que los resultados de evaluación no guíen la regla. El [protocolo aprobado](docs/02_protocolo_efectos.md) explica esta decisión y las sensibilidades.
 
 ## Decisiones ya fijadas
 

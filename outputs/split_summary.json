@@ -1,0 +1,24 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.10965745",
+  "algorithm": "SHA-256(seed:hhcode), sorted within arm; first round(70%*n) to development",
+  "seed": "2026-12-05-an-thinh-v1",
+  "development_share_target": 0.7,
+  "households": 1485,
+  "counts_by_arm": {
+    "1": {
+      "development": 346,
+      "evaluation": 149
+    },
+    "2": {
+      "development": 347,
+      "evaluation": 149
+    },
+    "3": {
+      "development": 346,
+      "evaluation": 148
+    }
+  },
+  "canonical_manifest_sha256": "1ec9cbb686751d3e14b479f1449f21839e731abd6fa13c3c1a4602da918ab24d",
+  "manifest_file": "data/derived/assignment_split.csv (gitignored)",
+  "blinding": "Only hhcode and group read; no consumption or outcome columns read"
+}
