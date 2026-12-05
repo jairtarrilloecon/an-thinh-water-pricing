@@ -68,6 +68,30 @@
     "5": 52,
     "6": 1407
   },
+  "half_m3_rows_by_arm_pre": {
+    "1": 179,
+    "2": 145,
+    "3": 148
+  },
+  "half_m3_rows_by_arm_2016": {
+    "1": 274,
+    "2": 253,
+    "3": 293
+  },
+  "half_m3_rows_by_arm_outcome": {
+    "1": 119,
+    "2": 105,
+    "3": 112
+  },
+  "july_2015_overlap_with_history": {
+    "matched_rows": 1449,
+    "history_zero_rows": 119,
+    "zero_history_half_m3_panel": 64,
+    "zero_history_missing_panel": 51,
+    "zero_history_other_panel": 4,
+    "positive_history_half_m3_panel": 2,
+    "positive_history_other_mismatch": 36
+  },
   "outcome_jan_may_2017_observed_months": {
     "5": 1485
   },

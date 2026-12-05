@@ -43,3 +43,17 @@ FROM household
 WHERE arm IS NOT NULL
 GROUP BY arm
 ORDER BY arm;
+
+-- Reconcile the July 2015 overlap; a half m³ in the analysis panel can
+-- correspond to zero in the earlier billing-history extract.
+SELECT
+  count(*) AS matched_rows,
+  count(*) FILTER (WHERE h.consume = 0) AS historical_zeros,
+  count(*) FILTER (WHERE h.consume = 0 AND m.C = 0.5) AS zero_to_half_m3,
+  count(*) FILTER (WHERE h.consume = 0 AND m.C IS NULL) AS zero_to_missing,
+  count(*) FILTER (WHERE h.consume = 0 AND m.C IS NOT NULL AND m.C <> 0.5)
+    AS zero_to_other
+FROM main m
+JOIN history h
+  ON m.hhcode = h.hhcode AND m.year = h.year AND m.month = h.month
+WHERE m.year = 2015 AND m.month = 7;

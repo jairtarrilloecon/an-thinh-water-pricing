@@ -36,6 +36,18 @@ def audit() -> dict:
     observed_post_months = post.groupby("hhcode").C.count()
     observed_first_year_months = first_year.groupby("hhcode").C.count()
     high_first_year = first_year.loc[first_year.C.gt(50)]
+    july_2015 = main.loc[main.year.eq(2015) & main.month.eq(7), ["hhcode", "C"]]
+    july_history = history.loc[
+        history.year.eq(2015) & history.month.eq(7), ["hhcode", "consume"]
+    ]
+    overlap = july_2015.merge(july_history, on="hhcode", validate="one_to_one")
+    historical_zero = overlap.consume.eq(0)
+
+    def floor_count_by_arm(rows: pd.DataFrame) -> dict[str, int]:
+        return {
+            str(int(arm)): int(part.C.eq(0.5).sum())
+            for arm, part in rows.groupby("group")
+        }
     household = assigned.groupby("hhcode").agg(arm=("group", "first"))
     household["monitored"] = household.index.isin(monitored_ids)
     household["mean_pre_m3"] = pre.groupby("hhcode").C.mean()
@@ -106,6 +118,22 @@ def audit() -> dict:
         "baseline_jul_dec_2015_observed_months": {
             str(int(k)): int(v) for k, v in observed_pre_months.value_counts().sort_index().items()
         },
+        "half_m3_rows_by_arm_pre": floor_count_by_arm(pre),
+        "half_m3_rows_by_arm_2016": floor_count_by_arm(first_year),
+        "half_m3_rows_by_arm_outcome": floor_count_by_arm(post),
+        "july_2015_overlap_with_history": {
+            "matched_rows": len(overlap),
+            "history_zero_rows": int(historical_zero.sum()),
+            "zero_history_half_m3_panel": int((historical_zero & overlap.C.eq(0.5)).sum()),
+            "zero_history_missing_panel": int((historical_zero & overlap.C.isna()).sum()),
+            "zero_history_other_panel": int(
+                (historical_zero & overlap.C.notna() & overlap.C.ne(0.5)).sum()
+            ),
+            "positive_history_half_m3_panel": int((~historical_zero & overlap.C.eq(0.5)).sum()),
+            "positive_history_other_mismatch": int(
+                (~historical_zero & overlap.C.notna() & overlap.C.ne(overlap.consume)).sum()
+            ),
+        },
         "outcome_jan_may_2017_observed_months": {
             str(int(k)): int(v) for k, v in observed_post_months.value_counts().sort_index().items()
         },
@@ -140,6 +168,7 @@ def audit() -> dict:
     assert observed_post_months.eq(5).all()
     assert summary["outcome_months_with_nonunit_relative_price"] == 0
     assert observed_first_year_months.eq(12).all()
+    assert len(overlap) > 0
     assert summary["log_consumption_mismatches"] == 0
     assert summary["log_price_mismatches"] == 0
     assert len(assigned_ids & set(admin.hhcode)) == len(assigned_ids)

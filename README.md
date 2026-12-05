@@ -34,3 +34,5 @@ La auditoría se reprodujo desde un clon limpio con el mismo resultado agregado.
 - No se inferirá ingreso a partir del consumo previo ni se atribuirá bienestar, salud o rentabilidad real a los metros cúbicos observados.
 
 La auditoría identificó **1 485 hogares asignados con resultado completo**. Los autores usan 1 462 para análisis que requieren una medida adicional de monitoreo trimestral; revisaremos la muestra principal antes de estimar efectos. Esta diferencia y la discrepancia documental de la fecha de aumento general de tarifa constan en el informe de auditoría.
+
+El cruce entre el historial y el panel principal muestra que algunos ceros de julio de 2015 pasan a `0,5` en el panel. La auditoría documenta esa codificación y la sensibilidad que habrá que fijar antes de calcular efectos.

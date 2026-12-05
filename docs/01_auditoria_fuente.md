@@ -38,6 +38,12 @@ La tabla procede de `outputs/audit_summary.json`, regenerado por `src/audit.py`.
 
 Una comprobación individual del registro de **265 m³** mostró consumos de 1–6 m³ en los meses próximos de ese mismo hogar. Esto es una señal para investigar lectura, captura o facturación acumulada, **no prueba de error**. No alteraremos ese dato en el análisis principal sin evidencia externa; el valor de la regla y el costo del subsidio deberán tener una sensibilidad predefinida a consumos extremos, documentada antes de abrir resultados por grupo.
 
+### Posible sustitución de consumo cero por 0,5 m³
+
+El historial anterior y el panel principal se solapan en julio de 2015 para **1 449** hogares. En el historial, **119** de esos registros son cero; en el panel correspondiente, **64** aparecen como `C = 0,5`, **51** como faltantes y **4** con otro valor. Además, hay diferencias en **36** pares cuyo historial es positivo. La coincidencia cero→0,5 indica que al menos parte de `C = 0,5` es un valor de procesamiento; las diferencias adicionales impiden afirmar que **todos** los registros de 0,5 en 2016–2017 representen un cero medido. El [paquete de réplica](https://zenodo.org/records/10965745) no incluye el código que construyó el panel desde las lecturas originales de esos meses.
+
+En 2016 hay **820** registros con `C = 0,5`, y en la ventana principal de enero–mayo de 2017 hay **336 de 7 425** registros, repartidos **119 / 105 / 112** entre los tres brazos. El resultado principal se describirá como **consumo del panel procesado**. Antes de estimar efectos fijaremos una sensibilidad que reemplace los 0,5 por cero en todos los brazos, sin afirmar que ese cero sea la lectura real. También examinaremos cuánto altera esta codificación el costo analítico del subsidio. No se mezclará el historial de `consume` con el panel como si fueran una serie idéntica sin reconciliación.
+
 ### Balance previo y monitoreo
 
 | Indicador | Grupo 1 | Grupo 2 | Grupo 3 |
