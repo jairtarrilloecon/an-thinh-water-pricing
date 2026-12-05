@@ -1,0 +1,315 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.10965745",
+  "frozen_rule_sha256": "ef3efc973291159216648e2cf9a1d65d41759085506f5285fa25935ac85e80f4",
+  "n_development": 1039,
+  "n_evaluation": 446,
+  "selected_mapping": [
+    2,
+    3,
+    2
+  ],
+  "best_uniform_feasible_mapping": [
+    2,
+    2,
+    2
+  ],
+  "feasible_uniform_mappings_from_development": [
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "segment_threshold_m3": 6.2,
+  "segment_counts_evaluation": {
+    "low_prior_use": 181,
+    "high_prior_use": 215,
+    "no_comparable_history": 50
+  },
+  "segment_arm_counts_evaluation": {
+    "low_prior_use": {
+      "1": 63,
+      "2": 57,
+      "3": 61
+    },
+    "high_prior_use": {
+      "1": 71,
+      "2": 75,
+      "3": 69
+    },
+    "no_comparable_history": {
+      "1": 15,
+      "2": 17,
+      "3": 18
+    }
+  },
+  "selected_policy_coverage_any_discount": 0.5179372197309418,
+  "selected_policy_matched_observed_arm": 143,
+  "propensities_evaluation": {
+    "1": 0.33408071748878926,
+    "2": 0.33408071748878926,
+    "3": 0.33183856502242154
+  },
+  "nuisance_training_prior_mean_m3": 7.340587595212187,
+  "bootstrap_replicates": 5000,
+  "policies": {
+    "selected": {
+      "mapping": [
+        2,
+        3,
+        2
+      ],
+      "outcome_m3_per_month": {
+        "estimate": 8.931971664442425,
+        "ci95_individual": [
+          8.109668318702264,
+          9.753240519900828
+        ],
+        "upper_95_one_sided": 9.618022881092129
+      },
+      "gross_billing_jan_may_2017_vnd_per_household_at_5300": {
+        "estimate": 236697.2491077243,
+        "ci95_individual": [
+          214906.21044561,
+          258460.87377737195
+        ]
+      },
+      "cost_vnd_per_household_2016": {
+        "estimate": 45260.03193723485,
+        "ci95_individual": [
+          37842.439367312494,
+          53660.071636262735
+        ],
+        "upper_95_one_sided": 52169.944075107276
+      },
+      "ipw_outcome_m3_per_month": 8.806235262107746,
+      "ipw_cost_vnd_per_household_2016": 42951.342281879195
+    },
+    "uniform_1": {
+      "mapping": [
+        1,
+        1,
+        1
+      ],
+      "outcome_m3_per_month": {
+        "estimate": 7.955511321426285,
+        "ci95_individual": [
+          7.222084538147413,
+          8.682283520122303
+        ],
+        "upper_95_one_sided": 8.567891526355302
+      },
+      "gross_billing_jan_may_2017_vnd_per_household_at_5300": {
+        "estimate": 210821.05001779654,
+        "ci95_individual": [
+          191385.24026090643,
+          230080.51328324102
+        ]
+      },
+      "cost_vnd_per_household_2016": {
+        "estimate": 326344.06665069907,
+        "ci95_individual": [
+          297092.18756731245,
+          355419.9846813014
+        ],
+        "upper_95_one_sided": 350800.00195473747
+      },
+      "ipw_outcome_m3_per_month": 7.626845637583892,
+      "ipw_cost_vnd_per_household_2016": 312077.51677852345
+    },
+    "uniform_2": {
+      "mapping": [
+        2,
+        2,
+        2
+      ],
+      "outcome_m3_per_month": {
+        "estimate": 8.465671713113247,
+        "ci95_individual": [
+          7.711228497969941,
+          9.262412417759366
+        ],
+        "upper_95_one_sided": 9.12150757347077
+      },
+      "gross_billing_jan_may_2017_vnd_per_household_at_5300": {
+        "estimate": 224340.30039750104,
+        "ci95_individual": [
+          204347.55519620344,
+          245453.92907062318
+        ]
+      },
+      "cost_vnd_per_household_2016": {
+        "estimate": 132378.92585808906,
+        "ci95_individual": [
+          120649.2558050536,
+          144736.90954948694
+        ],
+        "upper_95_one_sided": 142479.08831499825
+      },
+      "ipw_outcome_m3_per_month": 8.598657718120805,
+      "ipw_cost_vnd_per_household_2016": 134580.87248322146
+    },
+    "uniform_3": {
+      "mapping": [
+        3,
+        3,
+        3
+      ],
+      "outcome_m3_per_month": {
+        "estimate": 8.574125282633402,
+        "ci95_individual": [
+          7.776798902497978,
+          9.405218507473009
+        ],
+        "upper_95_one_sided": 9.276076800268203
+      },
+      "gross_billing_jan_may_2017_vnd_per_household_at_5300": {
+        "estimate": 227214.31998978514,
+        "ci95_individual": [
+          206085.17091619642,
+          249238.29044803474
+        ]
+      },
+      "cost_vnd_per_household_2016": {
+        "estimate": 0.0,
+        "ci95_individual": [
+          0.0,
+          0.0
+        ],
+        "upper_95_one_sided": 0.0
+      },
+      "ipw_outcome_m3_per_month": 8.756081081081081,
+      "ipw_cost_vnd_per_household_2016": 0.0
+    }
+  },
+  "comparisons_to_feasible_uniforms": {
+    "uniform_2": {
+      "outcome_difference_m3_per_month": {
+        "estimate": 0.46629995132917884,
+        "ci95_individual": [
+          -0.3268591757555403,
+          1.259906093602794
+        ],
+        "upper_95_one_sided": 1.14795728688946
+      },
+      "outcome_p_individual_normal": 0.2507931433978964,
+      "cost_difference_vnd_per_household": {
+        "estimate": -87118.8939208542,
+        "ci95_individual": [
+          -99958.32738843374,
+          -74970.56919356436
+        ],
+        "upper_95_one_sided": -77027.8450286769
+      },
+      "outcome_p_holm_feasible_uniforms": 0.44756935264265296
+    },
+    "uniform_3": {
+      "outcome_difference_m3_per_month": {
+        "estimate": 0.357846381809025,
+        "ci95_individual": [
+          -0.21448836668947924,
+          0.9452652736651176
+        ],
+        "upper_95_one_sided": 0.8456922808296123
+      },
+      "outcome_p_individual_normal": 0.22378467632132648,
+      "cost_difference_vnd_per_household": {
+        "estimate": 45260.03193723485,
+        "ci95_individual": [
+          37555.25141274036,
+          53507.20421689588
+        ],
+        "upper_95_one_sided": 52159.23583774355
+      },
+      "outcome_p_holm_feasible_uniforms": 0.44756935264265296
+    }
+  },
+  "primary_comparator": "uniform_2",
+  "development_reference_budget_vnd_per_household": {
+    "estimate": 133377.4542467293,
+    "ci95_individual": [
+      124678.33284136203,
+      142883.96521610985
+    ],
+    "upper_95_one_sided": 141215.65295819906
+  },
+  "selected_cost_minus_development_budget_vnd": {
+    "estimate": -88117.42230949443,
+    "ci95_individual": [
+      -100571.35210252392,
+      -75684.94550671629
+    ],
+    "upper_95_one_sided": -77657.26762503297
+  },
+  "support_for_personalization_under_predefined_criteria": false,
+  "sensitivity": {
+    "half_m3_to_zero": {
+      "outcome_difference_vs_best_uniform_m3": {
+        "estimate": 0.4656152061813465,
+        "ci95_individual": [
+          -0.3289948469947442,
+          1.2554871994129173
+        ],
+        "upper_95_one_sided": 1.1121897786111263
+      },
+      "cost_gap_vs_development_budget_vnd": {
+        "estimate": -88256.6801862134,
+        "ci95_individual": [
+          -100473.33114332058,
+          -76065.81586017569
+        ],
+        "upper_95_one_sided": -77875.79996344056
+      }
+    },
+    "monthly_cap_50_m3": {
+      "outcome_difference_vs_best_uniform_m3": {
+        "estimate": 0.47301136072515204,
+        "ci95_individual": [
+          -0.34957339454845765,
+          1.2620672288779882
+        ],
+        "upper_95_one_sided": 1.1461054558958637
+      },
+      "cost_gap_vs_development_budget_vnd": {
+        "estimate": -86773.33009047428,
+        "ci95_individual": [
+          -98702.34927765529,
+          -74899.48822614094
+        ],
+        "upper_95_one_sided": -76883.50761547558
+      }
+    },
+    "possible_retroactive_credits": {
+      "outcome_difference_vs_best_uniform_m3": {
+        "estimate": 0.46629995132917884,
+        "ci95_individual": [
+          -0.3402373042845421,
+          1.2631656123413397
+        ],
+        "upper_95_one_sided": 1.1497534080057208
+      },
+      "cost_gap_vs_development_budget_vnd": {
+        "estimate": -105235.12147588706,
+        "ci95_individual": [
+          -119182.23193000758,
+          -91302.46898894633
+        ],
+        "upper_95_one_sided": -93622.39468913135
+      }
+    }
+  },
+  "limits": [
+    "Three post-assignment exclusions prevent exact full-randomized-sample inference.",
+    "Policy deployment at a different treatment mix may change water-sharing spillovers.",
+    "Individual 95% bootstrap intervals are not simultaneous; Holm adjusts normal p-values across feasible uniform comparators.",
+    "Bootstraps condition on the selected rule and development-trained nuisance models; they do not capture all training or selection uncertainty.",
+    "Subsidy and possible credits are analytical scenarios, not observed fiscal settlements.",
+    "More piped-water use is not a measured welfare or health benefit.",
+    "Gross billing at VND 5,300 per cubic meter is a deterministic rescaling of post-use, not an independently observed financial outcome or net operator profit."
+  ]
+}

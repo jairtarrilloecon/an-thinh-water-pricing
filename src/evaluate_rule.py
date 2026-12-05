@@ -145,9 +145,14 @@ def evaluate_scores(rule: dict, development: pd.DataFrame, evaluation: pd.DataFr
     for name, mapping in mappings.items():
         ys = rule_contributions(outcome_scores, segments, mapping)
         ks = rule_contributions(cost_scores, segments, mapping)
+        use = bootstrap_one_sample(ys, f"{name}:outcome")
         policies[name] = {
             "mapping": list(mapping),
-            "outcome_m3_per_month": bootstrap_one_sample(ys, f"{name}:outcome"),
+            "outcome_m3_per_month": use,
+            "gross_billing_jan_may_2017_vnd_per_household_at_5300": {
+                "estimate": use["estimate"] * 5 * 5300,
+                "ci95_individual": [value * 5 * 5300 for value in use["ci95_individual"]],
+            },
             "cost_vnd_per_household_2016": bootstrap_one_sample(ks, f"{name}:cost"),
             "ipw_outcome_m3_per_month": float(rule_contributions(ipw_y, segments, mapping).mean()),
             "ipw_cost_vnd_per_household_2016": float(rule_contributions(ipw_k, segments, mapping).mean()),
@@ -252,6 +257,7 @@ def evaluate_scores(rule: dict, development: pd.DataFrame, evaluation: pd.DataFr
             "Bootstraps condition on the selected rule and development-trained nuisance models; they do not capture all training or selection uncertainty.",
             "Subsidy and possible credits are analytical scenarios, not observed fiscal settlements.",
             "More piped-water use is not a measured welfare or health benefit.",
+            "Gross billing at VND 5,300 per cubic meter is a deterministic rescaling of post-use, not an independently observed financial outcome or net operator profit.",
         ],
     }
 
