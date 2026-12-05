@@ -7,6 +7,7 @@ from pathlib import Path
 
 import duckdb
 import pandas as pd
+from scipy.stats import chi2_contingency, f_oneway
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -23,7 +24,6 @@ def audit() -> dict:
     db.register("admin", admin)
 
     assigned = main.loc[main.group.notna()].copy()
-    valid_dates = main.loc[main.month.notna()]
     pre = assigned.loc[assigned.year.eq(2015) & assigned.month.between(7, 12)]
     post = assigned.loc[assigned.year.eq(2017) & assigned.month.between(1, 5)]
     first_year = assigned.loc[assigned.year.eq(2016)]
@@ -33,6 +33,17 @@ def audit() -> dict:
     assigned_ids = set(assigned.hhcode)
     observed_pre_months = pre.groupby("hhcode").C.count()
     observed_post_months = post.groupby("hhcode").C.count()
+    household = assigned.groupby("hhcode").agg(arm=("group", "first"))
+    household["monitored"] = household.index.isin(monitored_ids)
+    household["mean_pre_m3"] = pre.groupby("hhcode").C.mean()
+    household["months_pre"] = observed_pre_months
+    household = household.join(admin.set_index("hhcode")[["first_connection"]])
+    household["tenure_months"] = (
+        pd.Timestamp("2015-12-31") - household.first_connection
+    ).dt.days / 30.4375
+    monitoring_table = pd.crosstab(household.arm, household.monitored)
+    pre_anova = f_oneway(*[part.mean_pre_m3 for _, part in household.groupby("arm")])
+    monitoring_chi2 = chi2_contingency(monitoring_table)
 
     duplicate_valid_keys = int(
         db.sql("""SELECT count(*) FROM (
@@ -66,6 +77,28 @@ def audit() -> dict:
         "assigned_households_by_arm": {str(int(k)): int(v) for k, v in arm_counts.items()},
         "monitored_households": len(monitored_ids),
         "assigned_without_monitoring": len(assigned_ids - monitored_ids),
+        "missing_monitoring_by_arm": {
+            str(int(arm)): int(monitoring_table.loc[arm, False])
+            for arm in sorted(household.arm.unique())
+        },
+        "pre_mean_m3_per_month_by_arm": {
+            str(int(arm)): round(float(part.mean_pre_m3.mean()), 3)
+            for arm, part in household.groupby("arm")
+        },
+        "pre_sd_m3_per_month_by_arm": {
+            str(int(arm)): round(float(part.mean_pre_m3.std()), 3)
+            for arm, part in household.groupby("arm")
+        },
+        "pre_mean_months_observed_by_arm": {
+            str(int(arm)): round(float(part.months_pre.mean()), 3)
+            for arm, part in household.groupby("arm")
+        },
+        "pre_mean_connection_tenure_months_by_arm": {
+            str(int(arm)): round(float(part.tenure_months.mean()), 3)
+            for arm, part in household.groupby("arm")
+        },
+        "pre_consumption_anova_p": round(float(pre_anova.pvalue), 4),
+        "missing_monitoring_chi_square_p": round(float(monitoring_chi2.pvalue), 4),
         "baseline_jul_dec_2015_observed_months": {
             str(int(k)): int(v) for k, v in observed_pre_months.value_counts().sort_index().items()
         },

@@ -30,6 +30,17 @@ El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pd
 
 La tabla procede de `outputs/audit_summary.json`, regenerado por `src/audit.py`. Los tres hogares sin brazo y las 36 filas sin mes se mantendrán fuera de la tabla analítica; no son pruebas de duplicación en fechas válidas. Los 23 sin `Nd` sí tienen tratamiento, consumos previos y los cinco resultados principales. Las observaciones previas varían entre tres y seis meses, de modo que el predictor de uso previo requerirá una definición que no confunda meses no observados con consumo cero.
 
+### Balance previo y monitoreo
+
+| Indicador | Grupo 1 | Grupo 2 | Grupo 3 |
+|---|---:|---:|---:|
+| Consumo medio mensual, julio–diciembre de 2015 (m³) | 6,725 | 6,992 | 6,745 |
+| Meses previos observados por hogar, media | 5,935 | 5,909 | 5,943 |
+| Meses desde conexión al 31 de diciembre de 2015, media | 32,299 | 31,684 | 32,293 |
+| Hogares sin monitoreo `Nd` | 8 | 11 | 4 |
+
+Como diagnósticos descriptivos, una ANOVA del consumo previo arroja **p = 0,6168** y una prueba ji cuadrado para la ausencia de monitoreo por brazo arroja **p = 0,1979**. No se observa una diferencia clara en estas variables, pero esos valores **no prueban** que todas las características estén balanceadas ni que los 23 casos sean intercambiables con los demás. Los predictores de la regla no se elegirán por estos valores p.
+
 ## Hallazgo que ajusta la muestra prevista
 
 El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral para sus modelos. Nuestra comparación de asignación aleatoria y la regla propuesta no necesitan `Nd` para el resultado principal. Por ello, **1 485 hogares** son una población primaria defendible para un análisis de intención de tratar; la muestra de 1 462 queda como sensibilidad para compararnos con el artículo. Antes de fijarlo formalmente se comprobará balance y si la ausencia de monitoreo varía por brazo. Ninguna de esas comprobaciones convierte el monitoreo posterior en predictor de la regla.

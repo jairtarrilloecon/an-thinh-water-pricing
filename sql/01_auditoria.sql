@@ -26,3 +26,20 @@ FROM main
 WHERE "group" IS NOT NULL AND month IS NOT NULL
 GROUP BY 1, 2, 3
 ORDER BY 1, 2, 3;
+
+-- Baseline use and missing quarterly monitoring, aggregated by randomized arm.
+WITH household AS (
+  SELECT hhcode, CAST(max("group") AS INTEGER) AS arm,
+         avg(C) FILTER (WHERE year = 2015 AND month BETWEEN 7 AND 12) AS pre_mean_m3,
+         count(C) FILTER (WHERE year = 2015 AND month BETWEEN 7 AND 12) AS pre_months,
+         max(CASE WHEN Nd IS NOT NULL THEN 1 ELSE 0 END) AS has_monitoring
+  FROM main
+  GROUP BY hhcode
+)
+SELECT arm, count(*) AS households, round(avg(pre_mean_m3), 3) AS mean_pre_m3,
+       round(avg(pre_months), 3) AS mean_pre_months,
+       sum(CASE WHEN has_monitoring = 0 THEN 1 ELSE 0 END) AS without_monitoring
+FROM household
+WHERE arm IS NOT NULL
+GROUP BY arm
+ORDER BY arm;

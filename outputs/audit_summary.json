@@ -15,6 +15,33 @@
   },
   "monitored_households": 1462,
   "assigned_without_monitoring": 23,
+  "missing_monitoring_by_arm": {
+    "1": 8,
+    "2": 11,
+    "3": 4
+  },
+  "pre_mean_m3_per_month_by_arm": {
+    "1": 6.725,
+    "2": 6.992,
+    "3": 6.745
+  },
+  "pre_sd_m3_per_month_by_arm": {
+    "1": 4.676,
+    "2": 4.881,
+    "3": 4.734
+  },
+  "pre_mean_months_observed_by_arm": {
+    "1": 5.935,
+    "2": 5.909,
+    "3": 5.943
+  },
+  "pre_mean_connection_tenure_months_by_arm": {
+    "1": 32.299,
+    "2": 31.684,
+    "3": 32.293
+  },
+  "pre_consumption_anova_p": 0.6168,
+  "missing_monitoring_chi_square_p": 0.1979,
   "baseline_jul_dec_2015_observed_months": {
     "3": 1,
     "4": 25,
