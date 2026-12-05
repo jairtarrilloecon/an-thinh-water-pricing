@@ -16,6 +16,8 @@ La comparación es válida para los hogares y las condiciones del experimento de
 - **Brazos:** grupo 1 (50 % del precio en enero–junio y 25 % en julio–diciembre de 2016), grupo 2 (100 % y después 50 %) y grupo 3 (100 % durante 2016). Estos son calendarios completos; la comparación 1 contra 2 cambia intensidad y momento simultáneamente.
 - **Resultado secundario descriptivo:** media mensual de `C` durante 2016, cuando los precios difieren. Se informará por separado, sin confundir respuesta contemporánea con persistencia posterior.
 
+El artículo de los autores presenta principalmente diferencias en **logaritmos** de consumo mensual, ajustadas por personas-día trimestrales y efectos de mes, sobre 1 462 hogares. Nuestra estimación principal usa **m³ por hogar** en una ventana fija y 1 485 hogares para responder una pregunta de asignación; por ello sus coeficientes y los nuestros no serán cifras directamente comparables ni los presentaremos como réplica de su figura.
+
 ## Estimandos e inferencia
 
 La estimación principal serán las tres medias por brazo y las tres diferencias de medias de hogar: 1−2, 1−3 y 2−3. No se elegirá una pareja tras mirar los resultados. Para cada diferencia se informará estimación puntual, intervalo bilateral del 95 % y valor *p*. Se ajustarán conjuntamente los tres valores *p* con Holm para que la lectura de múltiples comparaciones sea explícita. El contraste global de igualdad entre los tres brazos será descriptivo y se obtendrá con un modelo lineal de indicador de brazo y covarianza robusta HC3. Los intervalos principales procederán del mismo modelo, sin covariables posteriores a la asignación.
