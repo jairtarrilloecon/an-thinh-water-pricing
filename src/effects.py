@@ -1,7 +1,8 @@
-"""Experimental arm comparisons on development households only.
+"""Build household aggregates and compare experimental arms in development.
 
-The independent evaluation households are removed from each input chunk before
-consumption or monitoring values are retained. Outputs contain aggregates only.
+Rows from the opposite partition are removed from each input chunk before
+consumption or monitoring values are retained. The effects output uses only
+development. Evaluation requires a separately frozen rule and entry point.
 """
 
 from __future__ import annotations
@@ -27,7 +28,9 @@ PERMUTATIONS = 10_000
 PERMUTATION_SEED = 20261205
 
 
-def load_development_households() -> pd.DataFrame:
+def load_partition_households(partition: str) -> pd.DataFrame:
+    if partition not in {"development", "evaluation"}:
+        raise ValueError("Unknown partition")
     split = pd.read_csv(SPLIT, dtype={"hhcode": "string"})
     split_summary = json.loads(SPLIT_SUMMARY.read_text())
     if len(split) != split_summary["households"] or split.hhcode.duplicated().any():
@@ -40,14 +43,15 @@ def load_development_households() -> pd.DataFrame:
     ) + "\n"
     if hashlib.sha256(canonical.encode()).hexdigest() != split_summary["canonical_manifest_sha256"]:
         raise AssertionError("Frozen split digest changed")
-    dev = split.loc[split.partition.eq("development"), ["hhcode", "arm"]]
-    evaluation = set(split.loc[split.partition.eq("evaluation"), "hhcode"])
-    dev_ids = set(dev.hhcode)
-    if dev_ids & evaluation or len(dev_ids) != 1039 or len(evaluation) != 446:
+    chosen = split.loc[split.partition.eq(partition), ["hhcode", "arm"]]
+    other_ids = set(split.loc[split.partition.ne(partition), "hhcode"])
+    chosen_ids = set(chosen.hhcode)
+    expected_n = 1039 if partition == "development" else 446
+    if chosen_ids & other_ids or len(chosen_ids) != expected_n or len(other_ids) != 1485 - expected_n:
         raise AssertionError("Evaluation reserve is not intact")
 
     # Stata has no predicate pushdown here. Each transient chunk is filtered
-    # immediately; no reserved-household observations survive into analysis.
+    # immediately; no opposite-partition observations survive into analysis.
     selected = []
     for chunk in pd.read_stata(
         RAW / "Usage_July15_May18.dta",
@@ -55,23 +59,23 @@ def load_development_households() -> pd.DataFrame:
         columns=["hhcode", "year", "month", "group", "C", "p", "Nd"],
         chunksize=10_000,
     ):
-        selected.append(chunk.loc[chunk.hhcode.isin(dev_ids)].copy())
+        selected.append(chunk.loc[chunk.hhcode.isin(chosen_ids)].copy())
     months = pd.concat(selected, ignore_index=True)
-    if set(months.hhcode) != dev_ids or set(months.hhcode) & evaluation:
+    if set(months.hhcode) != chosen_ids or set(months.hhcode) & other_ids:
         raise AssertionError("Wrong households retained")
     if months.loc[months.month.notna(), ["hhcode", "year", "month"]].duplicated().any():
         raise AssertionError("Duplicate household-month key")
     if months.groupby("hhcode").group.nunique().ne(1).any():
         raise AssertionError("Arm changes within household")
     observed_arm = months.groupby("hhcode").group.first().astype(int)
-    if not observed_arm.reindex(dev.hhcode).eq(dev.set_index("hhcode").arm).all():
+    if not observed_arm.reindex(chosen.hhcode).eq(chosen.set_index("hhcode").arm).all():
         raise AssertionError("Split arms disagree with source")
 
     db = duckdb.connect()
-    db.register("dev_months", months)
+    db.register("selected_months", months)
     households = db.execute(SQL.read_text()).df()
-    if len(households) != len(dev_ids):
-        raise AssertionError("SQL did not return one row per development household")
+    if len(households) != len(chosen_ids):
+        raise AssertionError("SQL did not return one row per selected household")
     if not households.months_outcome.eq(5).all() or not households.observed_outcome.eq(5).all():
         raise AssertionError("Primary result is incomplete")
     if not households.months_2016.eq(12).all() or not households.observed_2016.eq(12).all():
@@ -86,7 +90,7 @@ def load_development_households() -> pd.DataFrame:
         columns=["hhcode", "year", "month", "consume"],
     )
     history = history.loc[
-        history.hhcode.isin(dev_ids) & history.year.eq(2015) & history.month.between(1, 5)
+        history.hhcode.isin(chosen_ids) & history.year.eq(2015) & history.month.between(1, 5)
     ]
     if history[["hhcode", "year", "month"]].duplicated().any():
         raise AssertionError("Duplicate historical household-month key")
@@ -96,8 +100,8 @@ def load_development_households() -> pd.DataFrame:
         convert_categoricals=False,
         columns=["hhcode", "first_connection"],
     )
-    admin = admin.loc[admin.hhcode.isin(dev_ids)]
-    if admin.hhcode.duplicated().any() or len(admin) != len(dev_ids):
+    admin = admin.loc[admin.hhcode.isin(chosen_ids)]
+    if admin.hhcode.duplicated().any() or len(admin) != len(chosen_ids):
         raise AssertionError("Administrative connection dates incomplete")
     households = households.merge(admin, on="hhcode", validate="one_to_one")
     households = households.merge(earlier, left_on="hhcode", right_index=True, how="left", validate="one_to_one")
@@ -107,6 +111,10 @@ def load_development_households() -> pd.DataFrame:
     )
     households.loc[~households.has_comparable_history, "pre_mean_m3"] = np.nan
     return households
+
+
+def load_development_households() -> pd.DataFrame:
+    return load_partition_households("development")
 
 
 def design(arms: pd.Series) -> pd.DataFrame:

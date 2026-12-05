@@ -1,5 +1,5 @@
--- dev_months is registered only after filtering by the frozen development IDs.
--- This query must never receive observations from the reserved evaluation group.
+-- selected_months is registered only after filtering by one frozen partition.
+-- The first effects use development; final policy evaluation uses the reserved group.
 SELECT
     hhcode,
     CAST(MIN("group") AS INTEGER) AS arm,
@@ -14,7 +14,17 @@ SELECT
     COUNT(C) FILTER (WHERE year = 2016) AS observed_2016,
     AVG(C) FILTER (WHERE year = 2016) AS usage_2016_m3,
     SUM(5300 * C * (1 - p)) FILTER (WHERE year = 2016) AS subsidy_2016_vnd,
+    SUM(5300 * CASE WHEN C = 0.5 THEN 0 ELSE C END * (1 - p))
+        FILTER (WHERE year = 2016) AS subsidy_2016_floor_zero_vnd,
+    SUM(5300 * LEAST(C, 50) * (1 - p))
+        FILTER (WHERE year = 2016) AS subsidy_2016_cap50_vnd,
+    SUM(CASE
+        WHEN "group" = 1 AND year = 2015 AND month = 12 THEN 5300 * C * 0.5
+        WHEN "group" = 1 AND year = 2016 AND month = 6 THEN 5300 * C * 0.25
+        WHEN "group" = 2 AND year = 2016 AND month = 6 THEN 5300 * C * 0.5
+        ELSE 0
+    END) AS possible_transition_credit_vnd,
     MAX(CASE WHEN Nd IS NOT NULL THEN 1 ELSE 0 END) AS has_monitoring
-FROM dev_months
+FROM selected_months
 GROUP BY hhcode
 ORDER BY hhcode;

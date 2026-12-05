@@ -101,7 +101,8 @@ def crossfit_scores(frame: pd.DataFrame) -> dict[str, np.ndarray]:
     ipw_y[rows, arms] = y / probs[arms]
     ipw_k[rows, arms] = k / probs[arms]
     return {"aipw_y": aipw_y, "aipw_k": aipw_k, "ipw_y": ipw_y,
-            "ipw_k": ipw_k, "propensities": probs, "folds": folds}
+            "ipw_k": ipw_k, "propensities": probs, "folds": folds,
+            "yhat": yhat, "khat": khat}
 
 
 def rule_contributions(scores: np.ndarray, segments: np.ndarray, mapping: tuple[int, int, int]) -> np.ndarray:
