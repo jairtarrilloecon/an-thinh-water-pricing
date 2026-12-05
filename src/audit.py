@@ -33,6 +33,7 @@ def audit() -> dict:
     assigned_ids = set(assigned.hhcode)
     observed_pre_months = pre.groupby("hhcode").C.count()
     observed_post_months = post.groupby("hhcode").C.count()
+    observed_first_year_months = first_year.groupby("hhcode").C.count()
     household = assigned.groupby("hhcode").agg(arm=("group", "first"))
     household["monitored"] = household.index.isin(monitored_ids)
     household["mean_pre_m3"] = pre.groupby("hhcode").C.mean()
@@ -69,6 +70,7 @@ def audit() -> dict:
         "source_version": "v2, published 2024-04-12",
         "license": "CC BY 4.0",
         "main_rows": len(main),
+        "main_columns": list(main.columns),
         "main_households": int(main.hhcode.nunique()),
         "rows_missing_month": int(main.month.isna().sum()),
         "valid_household_month_duplicate_keys": duplicate_valid_keys,
@@ -107,6 +109,12 @@ def audit() -> dict:
         },
         "outcome_months_with_nonunit_relative_price": int((post.p - 1).abs().gt(1e-6).sum()),
         "first_year_rows": len(first_year),
+        "first_year_missing_consumption_rows": int(first_year.C.isna().sum()),
+        "first_year_households_with_12_consumption_months": int(observed_first_year_months.eq(12).sum()),
+        "transition_prior_months_missing_consumption": {
+            "2015-12": int(assigned.loc[assigned.year.eq(2015) & assigned.month.eq(12), "C"].isna().sum()),
+            "2016-06": int(assigned.loc[assigned.year.eq(2016) & assigned.month.eq(6), "C"].isna().sum()),
+        },
         "first_year_price_schedule_deviations": deviations,
         "history_households": int(history.hhcode.nunique()),
         "assigned_matched_to_history": len(assigned_ids & set(history.hhcode)),
@@ -119,6 +127,7 @@ def audit() -> dict:
     assert len(observed_post_months) == len(assigned_ids)
     assert observed_post_months.eq(5).all()
     assert summary["outcome_months_with_nonunit_relative_price"] == 0
+    assert observed_first_year_months.eq(12).all()
     assert len(assigned_ids & set(admin.hhcode)) == len(assigned_ids)
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")

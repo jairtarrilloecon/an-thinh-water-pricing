@@ -6,7 +6,7 @@
 
 Descargamos directamente los archivos del [registro Zenodo v2](https://zenodo.org/records/10965745), DOI 10.5281/zenodo.10965745, licencia CC BY 4.0. El programa `src/download.py` contrasta cada archivo con el MD5 declarado por Zenodo. Descargamos el panel principal, historial anterior, datos administrativos, README y cuatro scripts Stata. La encuesta `section0_end2016.dta` no se descargó: contiene nombres y sus variables fueron medidas después de iniciada la intervención. El README del paquete confirma que los datos provienen del experimento, los registros de An Thinh y encuestas de los autores.
 
-El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf) explica que la tarifa se hizo lineal en julio de 2015 a **VND 5 300 por m³**, antes de los descuentos aleatorios; la empresa recibía reembolso por el descuento. Por ello, el gasto de subsidio de 2016 puede calcularse con consumo observado, tarifa y fracción descontada. No equivale a una pérdida del operador. Los costos operativos individuales y la valoración del agua por cada hogar no están observados.
+El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf) explica que la tarifa se hizo lineal en julio de 2015 a **VND 5 300 por m³**, antes de los descuentos aleatorios; la empresa recibía reembolso por el descuento. El panel público registra consumo `C` y precio relativo `p`, pero ninguna columna de pago efectivamente liquidado o reembolso. Podemos calcular un **costo analítico de los descuentos** de 2016 a partir de volumen, tarifa y calendario; no llamarlo desembolso contable verificado ni pérdida del operador. Los costos operativos individuales y la valoración del agua por cada hogar tampoco están observados.
 
 ## Resultados de la auditoría automatizada
 
@@ -21,6 +21,7 @@ El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pd
 | Hogares con variable de monitoreo `Nd` | 1 462 |
 | Hogares asignados sin ese monitoreo | 23 |
 | Hogares asignados con los cinco consumos de enero–mayo de 2017 | 1 485 |
+| Hogares asignados con los doce consumos de 2016 | 1 485 |
 | Hogares asignados con seis consumos de julio–diciembre de 2015 | 1 407 |
 | Hogares asignados con al menos tres consumos previos | 1 485 |
 | Hogares asignados enlazados a administración | 1 485 |
@@ -28,7 +29,7 @@ El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pd
 | Desviaciones del calendario de precios de 2016 | 0 |
 | Meses de resultado con precio relativo distinto de 1 | 0 |
 
-La tabla procede de `outputs/audit_summary.json`, regenerado por `src/audit.py`. Los tres hogares sin brazo y las 36 filas sin mes se mantendrán fuera de la tabla analítica; no son pruebas de duplicación en fechas válidas. Los 23 sin `Nd` sí tienen tratamiento, consumos previos y los cinco resultados principales. Las observaciones previas varían entre tres y seis meses, de modo que el predictor de uso previo requerirá una definición que no confunda meses no observados con consumo cero.
+La tabla procede de `outputs/audit_summary.json`, regenerado por `src/audit.py`. Los tres hogares sin brazo y las 36 filas sin mes se mantendrán fuera de la tabla analítica; no son pruebas de duplicación en fechas válidas. El artículo informa que excluyó a tres hogares con consumos superiores a 50 m³ durante al menos cinco meses por posible actividad comercial, pero el panel público deja sin consumo a los tres no asignados y no permite confirmar individualmente que sean los mismos. Los 23 sin `Nd` sí tienen tratamiento, consumos previos y los cinco resultados principales. Las observaciones previas varían entre tres y seis meses, de modo que el predictor de uso previo requerirá una definición que no confunda meses no observados con consumo cero.
 
 ### Balance previo y monitoreo
 
@@ -47,7 +48,9 @@ El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral p
 
 ## Calendario y discrepancia por resolver
 
-El panel confirma los tres calendarios de 2016: grupo 1 paga 50 % de la tarifa en enero–junio y 25 % en julio–diciembre; grupo 2 paga 100 % y luego 50 %; grupo 3 paga 100 % todo el año. Los tres tienen precio relativo igual a 1 en enero–mayo de 2017. El artículo menciona el aumento general tanto en junio como en julio de 2017; el panel registra un salto en julio. La ventana principal termina en mayo, así que esa discrepancia no altera el resultado predefinido. Se examinará la factura de junio antes de cualquier análisis secundario que la incluya.
+El panel confirma los tres calendarios de 2016: grupo 1 paga 50 % de la tarifa en enero–junio y 25 % en julio–diciembre; grupo 2 paga 100 % y luego 50 %; grupo 3 paga 100 % todo el año. El experimento continuó después de 2016: «sin descuento» para el grupo 3 describe solo ese primer año. Los tres tienen precio relativo igual a 1 en enero–mayo de 2017. El artículo menciona el aumento general tanto en junio como en julio de 2017; el panel registra un salto en julio. La ventana principal termina en mayo, así que esa discrepancia no altera el resultado predefinido. Se examinará la factura de junio antes de cualquier análisis secundario que la incluya.
+
+**Precisión para el presupuesto:** los 1 485 hogares tienen consumo medido en cada uno de los doce meses de 2016, y también en diciembre de 2015 y junio de 2016. Para el cálculo base usaremos `5 300 × C × (1 − p)` en cada mes de 2016, donde `p` es la fracción de tarifa de ese año. El artículo explica además que al anunciar un nuevo descuento se aplicó un reembolso retroactivo a la factura del mes anterior. Como no tenemos una columna de pagos o reembolsos, la fórmula base **no reproduce necesariamente el desembolso real**. Evaluaremos por separado el costo adicional plausible de esos créditos de transición (diciembre de 2015 para grupo 1; junio de 2016 para grupos 1 y 2), sin atribuirlo como hecho contable medido. Tampoco mezclaremos con este subsidio la compensación distinta que financió la tarifa lineal frente a la antigua tarifa por bloques.
 
 ## Límites que aún impiden una recomendación
 

@@ -27,7 +27,7 @@ Para repetir exactamente el entorno usado en esta primera ejecución (Python 3.1
 
 - Unidad: hogar; tres calendarios **observados** durante 2016.
 - Resultado principal: consumo medio mensual por hogar de enero a mayo de 2017, cuando los tres grupos pagaban la misma tarifa.
-- Presupuesto de referencia: costo esperado de asignar el calendario del grupo 2 a todos, calculado sin usar hogares de prueba. Es una comparación hipotética, no un presupuesto histórico.
+- Presupuesto de referencia: costo analítico esperado de asignar el calendario del grupo 2 a todos, calculado sin usar hogares de prueba. Es una comparación hipotética, no un desembolso contable observado; el artículo menciona créditos retroactivos al iniciar descuentos.
 - Una regla futura podrá asignar los tres calendarios, incluido ninguno de los descuentos de 2016. Se evaluarán consumo posterior, costo, proporción subsidiada e incertidumbre fuera de muestra.
 - No se inferirá ingreso a partir del consumo previo ni se atribuirá bienestar, salud o rentabilidad real a los metros cúbicos observados.
 
