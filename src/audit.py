@@ -1,0 +1,96 @@
+"""Reproducible, aggregate-only source audit; no treatment effects are estimated."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+OUTPUT = ROOT / "outputs" / "audit_summary.json"
+
+
+def audit() -> dict:
+    main = pd.read_stata(RAW / "Usage_July15_May18.dta", convert_categoricals=False)
+    history = pd.read_stata(RAW / "Usage_Sep2012_Jul2015.dta", convert_categoricals=False)
+    admin = pd.read_stata(RAW / "admin2016.dta", convert_categoricals=False)
+    db = duckdb.connect()
+    db.register("main", main)
+    db.register("history", history)
+    db.register("admin", admin)
+
+    assigned = main.loc[main.group.notna()].copy()
+    valid_dates = main.loc[main.month.notna()]
+    pre = assigned.loc[assigned.year.eq(2015) & assigned.month.between(7, 12)]
+    post = assigned.loc[assigned.year.eq(2017) & assigned.month.between(1, 5)]
+    first_year = assigned.loc[assigned.year.eq(2016)]
+
+    arm_counts = assigned.groupby("hhcode").group.first().value_counts().sort_index()
+    monitored_ids = set(assigned.loc[assigned.Nd.notna(), "hhcode"])
+    assigned_ids = set(assigned.hhcode)
+    observed_pre_months = pre.groupby("hhcode").C.count()
+    observed_post_months = post.groupby("hhcode").C.count()
+
+    duplicate_valid_keys = int(
+        db.sql("""SELECT count(*) FROM (
+          SELECT hhcode, year, month FROM main WHERE month IS NOT NULL
+          GROUP BY 1,2,3 HAVING count(*) > 1)""").fetchall()[0][0]
+    )
+    price = db.sql("""SELECT year, month, "group", min(p), max(p)
+        FROM main WHERE year = 2016 AND "group" IS NOT NULL
+        GROUP BY 1,2,3 ORDER BY 1,2,3""").fetchall()
+    deviations = []
+    for year, month, arm, low, high in price:
+        expected = (
+            0.5 if arm == 1 and month <= 6 else
+            0.25 if arm == 1 else
+            0.5 if arm == 2 and month >= 7 else
+            1.0
+        )
+        if abs(low - expected) > 1e-6 or abs(high - expected) > 1e-6:
+            deviations.append([int(year), int(month), int(arm), low, high, expected])
+
+    summary = {
+        "source": "https://doi.org/10.5281/zenodo.10965745",
+        "source_version": "v2, published 2024-04-12",
+        "license": "CC BY 4.0",
+        "main_rows": len(main),
+        "main_households": int(main.hhcode.nunique()),
+        "rows_missing_month": int(main.month.isna().sum()),
+        "valid_household_month_duplicate_keys": duplicate_valid_keys,
+        "assigned_households": len(assigned_ids),
+        "unassigned_households": int(main.hhcode.nunique() - len(assigned_ids)),
+        "assigned_households_by_arm": {str(int(k)): int(v) for k, v in arm_counts.items()},
+        "monitored_households": len(monitored_ids),
+        "assigned_without_monitoring": len(assigned_ids - monitored_ids),
+        "baseline_jul_dec_2015_observed_months": {
+            str(int(k)): int(v) for k, v in observed_pre_months.value_counts().sort_index().items()
+        },
+        "outcome_jan_may_2017_observed_months": {
+            str(int(k)): int(v) for k, v in observed_post_months.value_counts().sort_index().items()
+        },
+        "outcome_months_with_nonunit_relative_price": int((post.p - 1).abs().gt(1e-6).sum()),
+        "first_year_rows": len(first_year),
+        "first_year_price_schedule_deviations": deviations,
+        "history_households": int(history.hhcode.nunique()),
+        "assigned_matched_to_history": len(assigned_ids & set(history.hhcode)),
+        "admin_households": int(admin.hhcode.nunique()),
+        "assigned_matched_to_admin": len(assigned_ids & set(admin.hhcode)),
+        "assigned_connected_after_2015": int(admin.loc[admin.hhcode.isin(assigned_ids), "first_connection"].gt(pd.Timestamp("2015-12-31")).sum()),
+    }
+    assert duplicate_valid_keys == 0
+    assert not deviations
+    assert len(observed_post_months) == len(assigned_ids)
+    assert observed_post_months.eq(5).all()
+    assert summary["outcome_months_with_nonunit_relative_price"] == 0
+    assert len(assigned_ids & set(admin.hhcode)) == len(assigned_ids)
+    OUTPUT.parent.mkdir(exist_ok=True)
+    OUTPUT.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
+    return summary
+
+
+if __name__ == "__main__":
+    print(json.dumps(audit(), indent=2, ensure_ascii=False))

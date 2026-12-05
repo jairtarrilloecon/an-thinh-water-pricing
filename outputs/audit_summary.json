@@ -1,0 +1,35 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.10965745",
+  "source_version": "v2, published 2024-04-12",
+  "license": "CC BY 4.0",
+  "main_rows": 52011,
+  "main_households": 1488,
+  "rows_missing_month": 36,
+  "valid_household_month_duplicate_keys": 0,
+  "assigned_households": 1485,
+  "unassigned_households": 3,
+  "assigned_households_by_arm": {
+    "1": 495,
+    "2": 496,
+    "3": 494
+  },
+  "monitored_households": 1462,
+  "assigned_without_monitoring": 23,
+  "baseline_jul_dec_2015_observed_months": {
+    "3": 1,
+    "4": 25,
+    "5": 52,
+    "6": 1407
+  },
+  "outcome_jan_may_2017_observed_months": {
+    "5": 1485
+  },
+  "outcome_months_with_nonunit_relative_price": 0,
+  "first_year_rows": 17820,
+  "first_year_price_schedule_deviations": [],
+  "history_households": 1630,
+  "assigned_matched_to_history": 1451,
+  "admin_households": 1552,
+  "assigned_matched_to_admin": 1485,
+  "assigned_connected_after_2015": 0
+}

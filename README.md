@@ -1,0 +1,34 @@
+# ¿A quién conviene ofrecer un descuento de agua?
+
+Investigación reproducible sobre tres calendarios de descuentos asignados al azar a hogares conectados a la empresa de agua An Thinh, Vietnam. La pregunta es si una regla sencilla, fijada con información anterior a 2016, puede aumentar el consumo medio de agua entubada entre enero y mayo de 2017 frente a una política uniforme, con el mismo presupuesto de subsidios de 2016.
+
+**Estado:** hito de verificación y auditoría de la fuente. Aún no se estimaron efectos, no se entrenó una regla y no existe recomendación de política.
+
+## Fuente y límites
+
+- Do y Jacoby, [paquete de réplica en Zenodo, DOI 10.5281/zenodo.10965745](https://zenodo.org/records/10965745), versión 2, licencia CC BY 4.0.
+- [Artículo del Banco Mundial](https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf), que documenta la asignación, el calendario y la tarifa de referencia de VND 5 300/m³.
+- Los datos brutos se descargan localmente y **no se incluyen en este repositorio**. Tampoco se descarga la encuesta de finales de 2016, que contiene nombres y variables medidas después de la asignación.
+
+## Reproducir la auditoría
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python src/download.py
+.venv/bin/python src/audit.py
+```
+
+Para repetir exactamente el entorno usado en esta primera ejecución (Python 3.14 en macOS), instalar `requirements.lock` en lugar de `requirements.txt`.
+
+`download.py` verifica las huellas MD5 publicadas por Zenodo. `audit.py` ejecuta comprobaciones de claves, cobertura de meses, brazos y precios; escribe únicamente resultados agregados en [`outputs/audit_summary.json`](outputs/audit_summary.json). Las consultas equivalentes de control están en [`sql/01_auditoria.sql`](sql/01_auditoria.sql). La interpretación de estos controles está en [`docs/01_auditoria_fuente.md`](docs/01_auditoria_fuente.md).
+
+## Decisiones ya fijadas
+
+- Unidad: hogar; tres calendarios **observados** durante 2016.
+- Resultado principal: consumo medio mensual por hogar de enero a mayo de 2017, cuando los tres grupos pagaban la misma tarifa.
+- Presupuesto de referencia: costo esperado de asignar el calendario del grupo 2 a todos, calculado sin usar hogares de prueba. Es una comparación hipotética, no un presupuesto histórico.
+- Una regla futura podrá asignar los tres calendarios, incluido ninguno de los descuentos de 2016. Se evaluarán consumo posterior, costo, proporción subsidiada e incertidumbre fuera de muestra.
+- No se inferirá ingreso a partir del consumo previo ni se atribuirá bienestar, salud o rentabilidad real a los metros cúbicos observados.
+
+La auditoría identificó **1 485 hogares asignados con resultado completo**. Los autores usan 1 462 para análisis que requieren una medida adicional de monitoreo trimestral; revisaremos la muestra principal antes de estimar efectos. Esta diferencia y la discrepancia documental de la fecha de aumento general de tarifa constan en el informe de auditoría.

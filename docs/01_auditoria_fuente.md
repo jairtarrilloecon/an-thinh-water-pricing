@@ -1,0 +1,45 @@
+# Hito 1 — Auditoría de fuente y viabilidad
+
+**Fecha:** 5 de diciembre de 2026. **Estado:** auditoría ejecutada; método y estimaciones pendientes de la revisión de este hito.
+
+## Procedencia comprobada
+
+Descargamos directamente los archivos del [registro Zenodo v2](https://zenodo.org/records/10965745), DOI 10.5281/zenodo.10965745, licencia CC BY 4.0. El programa `src/download.py` contrasta cada archivo con el MD5 declarado por Zenodo. Descargamos el panel principal, historial anterior, datos administrativos, README y cuatro scripts Stata. La encuesta `section0_end2016.dta` no se descargó: contiene nombres y sus variables fueron medidas después de iniciada la intervención. El README del paquete confirma que los datos provienen del experimento, los registros de An Thinh y encuestas de los autores.
+
+El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf) explica que la tarifa se hizo lineal en julio de 2015 a **VND 5 300 por m³**, antes de los descuentos aleatorios; la empresa recibía reembolso por el descuento. Por ello, el gasto de subsidio de 2016 puede calcularse con consumo observado, tarifa y fracción descontada. No equivale a una pérdida del operador. Los costos operativos individuales y la valoración del agua por cada hogar no están observados.
+
+## Resultados de la auditoría automatizada
+
+| Control | Resultado |
+|---|---:|
+| Filas del panel principal | 52 011 |
+| Hogares identificados en el panel | 1 488 |
+| Filas sin mes, sin brazo ni consumo | 36 |
+| Claves hogar–año–mes duplicadas entre fechas válidas | 0 |
+| Hogares con brazo asignado | 1 485 |
+| Distribución de brazos 1 / 2 / 3 | 495 / 496 / 494 |
+| Hogares con variable de monitoreo `Nd` | 1 462 |
+| Hogares asignados sin ese monitoreo | 23 |
+| Hogares asignados con los cinco consumos de enero–mayo de 2017 | 1 485 |
+| Hogares asignados con seis consumos de julio–diciembre de 2015 | 1 407 |
+| Hogares asignados con al menos tres consumos previos | 1 485 |
+| Hogares asignados enlazados a administración | 1 485 |
+| Hogares asignados enlazados al historial largo | 1 451 |
+| Desviaciones del calendario de precios de 2016 | 0 |
+| Meses de resultado con precio relativo distinto de 1 | 0 |
+
+La tabla procede de `outputs/audit_summary.json`, regenerado por `src/audit.py`. Los tres hogares sin brazo y las 36 filas sin mes se mantendrán fuera de la tabla analítica; no son pruebas de duplicación en fechas válidas. Los 23 sin `Nd` sí tienen tratamiento, consumos previos y los cinco resultados principales. Las observaciones previas varían entre tres y seis meses, de modo que el predictor de uso previo requerirá una definición que no confunda meses no observados con consumo cero.
+
+## Hallazgo que ajusta la muestra prevista
+
+El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral para sus modelos. Nuestra comparación de asignación aleatoria y la regla propuesta no necesitan `Nd` para el resultado principal. Por ello, **1 485 hogares** son una población primaria defendible para un análisis de intención de tratar; la muestra de 1 462 queda como sensibilidad para compararnos con el artículo. Antes de fijarlo formalmente se comprobará balance y si la ausencia de monitoreo varía por brazo. Ninguna de esas comprobaciones convierte el monitoreo posterior en predictor de la regla.
+
+## Calendario y discrepancia por resolver
+
+El panel confirma los tres calendarios de 2016: grupo 1 paga 50 % de la tarifa en enero–junio y 25 % en julio–diciembre; grupo 2 paga 100 % y luego 50 %; grupo 3 paga 100 % todo el año. Los tres tienen precio relativo igual a 1 en enero–mayo de 2017. El artículo menciona el aumento general tanto en junio como en julio de 2017; el panel registra un salto en julio. La ventana principal termina en mayo, así que esa discrepancia no altera el resultado predefinido. Se examinará la factura de junio antes de cualquier análisis secundario que la incluya.
+
+## Límites que aún impiden una recomendación
+
+No se ha estimado efecto causal, heterogeneidad, valor de una regla ni presupuesto. El registro no ofrece costos individuales, ingreso verificable para todos ni resultados sanitarios. La asignación aleatoria solo identifica efectos de los **calendarios realmente asignados**, no de cualquier descuento nuevo. El estudio original ya investiga demanda y tarifas óptimas; nuestro aporte evaluará si una regla de asignación pequeña, definida antes de la prueba y medida fuera de muestra, supera una política uniforme al mismo costo. Si no lo hace, ese será el resultado.
+
+**Siguiente hito tras revisión:** fijar por escrito la población primaria, los predictores anteriores a 2016, el cálculo de subsidio y el diseño de evaluación antes de abrir los resultados por grupo.
