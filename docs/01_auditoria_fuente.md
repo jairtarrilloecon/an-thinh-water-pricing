@@ -51,7 +51,7 @@ Como diagnósticos descriptivos, una ANOVA del consumo previo arroja **p = 0,616
 
 ## Hallazgo que ajusta la muestra prevista
 
-El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral para sus modelos. Nuestra comparación de asignación aleatoria y la regla propuesta no necesitan `Nd` para el resultado principal. Por ello, **1 485 hogares** son una población primaria defendible para un análisis de intención de tratar; la muestra de 1 462 queda como sensibilidad para compararnos con el artículo. Antes de fijarlo formalmente se comprobará balance y si la ausencia de monitoreo varía por brazo. Ninguna de esas comprobaciones convierte el monitoreo posterior en predictor de la regla.
+El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral para sus modelos. Nuestra comparación de asignación aleatoria y la regla propuesta no necesitan `Nd` para el resultado principal. Por ello, **1 485 hogares** son una población primaria defendible para un análisis de intención de tratar; la muestra de 1 462 queda como sensibilidad para compararnos con el artículo. Ya se comprobó el balance descriptivo de consumo y antigüedad previos y la distribución de los 23 hogares sin monitoreo por brazo. Falta tu revisión de esta elección de muestra. Ninguna de esas comprobaciones convierte el monitoreo posterior en predictor de la regla.
 
 ## Calendario y discrepancia por resolver
 
@@ -64,3 +64,7 @@ El panel confirma los tres calendarios de 2016: grupo 1 paga 50 % de la tarifa e
 No se ha estimado efecto causal, heterogeneidad, valor de una regla ni presupuesto. El registro no ofrece costos individuales, ingreso verificable para todos ni resultados sanitarios. La asignación aleatoria solo identifica efectos de los **calendarios realmente asignados**, no de cualquier descuento nuevo. El estudio original ya investiga demanda y tarifas óptimas; nuestro aporte evaluará si una regla de asignación pequeña, definida antes de la prueba y medida fuera de muestra, supera una política uniforme al mismo costo. Si no lo hace, ese será el resultado.
 
 **Siguiente hito tras revisión:** fijar por escrito la población primaria, los predictores anteriores a 2016, el cálculo de subsidio y el diseño de evaluación antes de abrir los resultados por grupo.
+
+## Reproducción independiente de esta auditoría
+
+El 5 de diciembre de 2026 se clonó el repositorio local en un directorio temporal vacío, se ejecutaron `src/download.py` y `src/audit.py` con el entorno de Python documentado y se comparó el JSON agregado obtenido con `outputs/audit_summary.json`: **coincidencia exacta**. El clon no tenía ningún archivo de datos brutos bajo seguimiento de Git. Esta comprobación acredita la reproducción de la **auditoría**, no de efectos causales ni de una regla, que todavía no se han estimado.

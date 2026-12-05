@@ -23,6 +23,8 @@ Para repetir exactamente el entorno usado en esta primera ejecución (Python 3.1
 
 `download.py` verifica las huellas MD5 publicadas por Zenodo. `audit.py` ejecuta comprobaciones de claves, cobertura de meses, brazos y precios; escribe únicamente resultados agregados en [`outputs/audit_summary.json`](outputs/audit_summary.json). Las consultas equivalentes de control están en [`sql/01_auditoria.sql`](sql/01_auditoria.sql). La interpretación de estos controles está en [`docs/01_auditoria_fuente.md`](docs/01_auditoria_fuente.md).
 
+La auditoría se reprodujo desde un clon limpio con el mismo resultado agregado. Ningún dato bruto está bajo seguimiento de Git.
+
 ## Decisiones ya fijadas
 
 - Unidad: hogar; tres calendarios **observados** durante 2016.
