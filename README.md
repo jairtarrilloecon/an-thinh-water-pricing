@@ -2,7 +2,7 @@
 
 Investigación reproducible sobre tres calendarios de descuentos asignados al azar a hogares conectados a la empresa de agua An Thinh, Vietnam. La pregunta es si una regla sencilla, fijada con información anterior a 2016, puede aumentar el consumo medio de agua entubada entre enero y mayo de 2017 frente a una política uniforme, con el mismo presupuesto de subsidios de 2016.
 
-**Estado:** hito de verificación y auditoría de la fuente. Aún no se estimaron efectos, no se entrenó una regla y no existe recomendación de política.
+**Estado:** fuente auditada y muestra principal aceptada. El [protocolo de efectos](docs/02_protocolo_efectos.md) está pendiente de revisión. Aún no se estimaron efectos, no se entrenó una regla y no existe recomendación de política.
 
 ## Fuente y límites
 
@@ -33,6 +33,6 @@ La auditoría se reprodujo desde un clon limpio con el mismo resultado agregado.
 - Una regla futura podrá asignar los tres calendarios, incluido ninguno de los descuentos de 2016. Se evaluarán consumo posterior, costo, proporción subsidiada e incertidumbre fuera de muestra.
 - No se inferirá ingreso a partir del consumo previo ni se atribuirá bienestar, salud o rentabilidad real a los metros cúbicos observados.
 
-La auditoría identificó **1 485 hogares asignados con resultado completo**. Los autores usan 1 462 para análisis que requieren una medida adicional de monitoreo trimestral; revisaremos la muestra principal antes de estimar efectos. Esta diferencia y la discrepancia documental de la fecha de aumento general de tarifa constan en el informe de auditoría.
+La auditoría identificó **1 485 hogares asignados con resultado completo**. Esta será la muestra principal aceptada; los 1 462 hogares usados por los autores para análisis con monitoreo trimestral serán una sensibilidad. La diferencia y la discrepancia documental de la fecha de aumento general de tarifa constan en el informe de auditoría.
 
 El cruce entre el historial y el panel principal muestra que algunos ceros de julio de 2015 pasan a `0,5` en el panel. La auditoría documenta esa codificación y la sensibilidad que habrá que fijar antes de calcular efectos.

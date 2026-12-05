@@ -1,6 +1,6 @@
 # Hito 1 — Auditoría de fuente y viabilidad
 
-**Fecha:** 5 de diciembre de 2026. **Estado:** auditoría ejecutada; método y estimaciones pendientes de la revisión de este hito.
+**Fecha:** 5 de diciembre de 2026. **Estado:** auditoría ejecutada y elección de muestra aceptada; el protocolo de efectos está pendiente de revisión.
 
 ## Procedencia comprobada
 
@@ -57,7 +57,7 @@ Como diagnósticos descriptivos, una ANOVA del consumo previo arroja **p = 0,616
 
 ## Hallazgo que ajusta la muestra prevista
 
-El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral para sus modelos. Nuestra comparación de asignación aleatoria y la regla propuesta no necesitan `Nd` para el resultado principal. Por ello, **1 485 hogares** son una población primaria defendible para un análisis de intención de tratar; la muestra de 1 462 queda como sensibilidad para compararnos con el artículo. Ya se comprobó el balance descriptivo de consumo y antigüedad previos y la distribución de los 23 hogares sin monitoreo por brazo. Falta tu revisión de esta elección de muestra. Ninguna de esas comprobaciones convierte el monitoreo posterior en predictor de la regla.
+El artículo trabaja con **1 462** hogares al requerir el monitoreo trimestral para sus modelos. Nuestra comparación de asignación aleatoria y la regla propuesta no necesitan `Nd` para el resultado principal. Por ello, **1 485 hogares** son una población primaria defendible para un análisis de intención de tratar; la muestra de 1 462 queda como sensibilidad para compararnos con el artículo. Ya se comprobó el balance descriptivo de consumo y antigüedad previos y la distribución de los 23 hogares sin monitoreo por brazo. **El usuario aceptó esta muestra principal, la sensibilidad de 1 462 y la comprobación separada de `C = 0,5 → 0` el 5 de diciembre de 2026.** Ninguna de esas comprobaciones convierte el monitoreo posterior en predictor de la regla.
 
 ## Calendario y discrepancia por resolver
 
@@ -69,7 +69,7 @@ El panel confirma los tres calendarios de 2016: grupo 1 paga 50 % de la tarifa e
 
 No se ha estimado efecto causal, heterogeneidad, valor de una regla ni presupuesto. El registro no ofrece costos individuales, ingreso verificable para todos ni resultados sanitarios. La asignación aleatoria solo identifica efectos de los **calendarios realmente asignados**, no de cualquier descuento nuevo. El estudio original ya investiga demanda y tarifas óptimas; nuestro aporte evaluará si una regla de asignación pequeña, definida antes de la prueba y medida fuera de muestra, supera una política uniforme al mismo costo. Si no lo hace, ese será el resultado.
 
-**Siguiente hito tras revisión:** fijar por escrito la población primaria, los predictores anteriores a 2016, el cálculo de subsidio y el diseño de evaluación antes de abrir los resultados por grupo.
+**Siguiente hito:** revisar el [protocolo de efectos](02_protocolo_efectos.md) antes de abrir los resultados por grupo. El protocolo de la regla y el cálculo de su presupuesto se fijarán después, antes de entrenarla.
 
 ## Reproducción independiente de esta auditoría
 
