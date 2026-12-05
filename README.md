@@ -2,7 +2,7 @@
 
 Investigación reproducible sobre tres calendarios de descuentos asignados al azar a hogares conectados a la empresa de agua An Thinh, Vietnam. La pregunta es si una regla sencilla, fijada con información anterior a 2016, puede aumentar el consumo medio de agua entubada entre enero y mayo de 2017 frente a una política uniforme, con el mismo presupuesto de subsidios de 2016.
 
-**Estado:** fuente auditada y [primeros efectos experimentales](docs/03_resultados_efectos.md) calculados en desarrollo. Los 446 hogares de evaluación permanecen reservados; aún no se entrenó ni evaluó una regla y no existe recomendación de política.
+**Estado:** fuente auditada, [primeros efectos experimentales](docs/03_resultados_efectos.md) calculados y [regla de asignación congelada](docs/05_regla_congelada.md) en desarrollo. Los 446 hogares de evaluación permanecen reservados; aún no se evaluó la regla fuera de muestra ni existe recomendación de política.
 
 ## Fuente y límites
 
@@ -42,6 +42,15 @@ La auditoría se reprodujo desde un clon limpio con el mismo resultado agregado.
 ```
 
 Los resultados agregados se guardan en [`outputs/effects_development.json`](outputs/effects_development.json) y la figura en [`outputs/fig_effects_development.png`](outputs/fig_effects_development.png). Su lectura económica y límites están en [`docs/03_resultados_efectos.md`](docs/03_resultados_efectos.md). Los intervalos del 95 % de la figura son individuales; los valores *p* de las tres comparaciones se ajustaron por Holm.
+
+## Regla aprendida sin abrir evaluación
+
+```bash
+.venv/bin/python -m src.learn_rule
+.venv/bin/python -m pytest -q tests/test_rule.py
+```
+
+El [protocolo de regla](docs/04_protocolo_regla.md) fijó tres segmentos históricos, 27 reglas posibles, evaluación AIPW con cinco pliegues y un filtro de incertidumbre presupuestaria. [`outputs/rule_frozen.json`](outputs/rule_frozen.json) guarda la regla seleccionada, el umbral, el presupuesto de desarrollo, los comparadores y las 27 estimaciones agregadas. La [lectura de desarrollo](docs/05_regla_congelada.md) indica que la candidata ahorra subsidio analítico, pero **no presenta una ventaja demostrada de consumo posterior**.
 
 ## Decisiones ya fijadas
 

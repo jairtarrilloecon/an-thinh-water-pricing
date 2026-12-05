@@ -1,0 +1,488 @@
+{
+  "status": "frozen_before_evaluation",
+  "split_manifest_sha256": "1ec9cbb686751d3e14b479f1449f21839e731abd6fa13c3c1a4602da918ab24d",
+  "protocol_sha256": "22d2b5d0520f6af2876707edd866599e7fdef478ba289c4499cc89a83c9e93a0",
+  "n_development": 1039,
+  "n_evaluation_reserved": 446,
+  "segments_in_mapping_order": [
+    "low_prior_use",
+    "high_prior_use",
+    "no_comparable_history"
+  ],
+  "prior_use_median_threshold_m3": 6.2,
+  "segment_counts_development": {
+    "low_prior_use": 463,
+    "high_prior_use": 456,
+    "no_comparable_history": 120
+  },
+  "folds": 5,
+  "fold_seed": "2026-12-05-policy-folds-v1",
+  "propensities_development": {
+    "1": 0.33301251203079885,
+    "2": 0.3339749759384023,
+    "3": 0.33301251203079885
+  },
+  "primary": {
+    "budget_factor": 1.0,
+    "reference_budget_vnd_per_household": 133377.4542467293,
+    "n_candidates": 27,
+    "n_eligible": 12,
+    "n_personalized_eligible": 10,
+    "best_uniform_mapping": [
+      2,
+      2,
+      2
+    ],
+    "selected_mapping": [
+      2,
+      3,
+      2
+    ],
+    "personalized_selected": true,
+    "candidates": [
+      {
+        "mapping": [
+          1,
+          1,
+          1
+        ],
+        "uniform": true,
+        "value_m3": 7.975537041448375,
+        "cost_vnd": 328386.81567686104,
+        "cost_gap_vs_budget_vnd": 195009.36143013177,
+        "cost_gap_upper_95_one_sided_vnd": 211478.2793912568,
+        "eligible": false,
+        "ipw_value_m3": 8.051156069364163,
+        "ipw_cost_vnd": 331544.8699421965
+      },
+      {
+        "mapping": [
+          1,
+          1,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.238300209320215,
+        "cost_vnd": 318444.1142063337,
+        "cost_gap_vs_budget_vnd": 185066.65995960438,
+        "cost_gap_upper_95_one_sided_vnd": 200886.02034101,
+        "eligible": false,
+        "ipw_value_m3": 8.631003981276342,
+        "ipw_cost_vnd": 328657.20492328965
+      },
+      {
+        "mapping": [
+          1,
+          1,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.085687729549882,
+        "cost_vnd": 304811.1345930624,
+        "cost_gap_vs_budget_vnd": 171433.68034633307,
+        "cost_gap_upper_95_one_sided_vnd": 188074.27041745285,
+        "eligible": false,
+        "ipw_value_m3": 8.092485549132947,
+        "ipw_cost_vnd": 310687.6083815029
+      },
+      {
+        "mapping": [
+          1,
+          2,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.921234404233394,
+        "cost_vnd": 208898.99274227317,
+        "cost_gap_vs_budget_vnd": 75521.53849554386,
+        "cost_gap_upper_95_one_sided_vnd": 86832.215113105,
+        "eligible": false,
+        "ipw_value_m3": 7.457340374140026,
+        "ipw_cost_vnd": 197580.89403808033
+      },
+      {
+        "mapping": [
+          1,
+          2,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.183997572105234,
+        "cost_vnd": 198956.29127174575,
+        "cost_gap_vs_budget_vnd": 65578.8370250165,
+        "cost_gap_upper_95_one_sided_vnd": 75617.01953994726,
+        "eligible": false,
+        "ipw_value_m3": 8.037188286052206,
+        "ipw_cost_vnd": 194693.22901917342
+      },
+      {
+        "mapping": [
+          1,
+          2,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.031385092334903,
+        "cost_vnd": 185323.3116584745,
+        "cost_gap_vs_budget_vnd": 51945.85741174518,
+        "cost_gap_upper_95_one_sided_vnd": 62851.376538029595,
+        "eligible": false,
+        "ipw_value_m3": 7.498669853908814,
+        "ipw_cost_vnd": 176723.63247738668
+      },
+      {
+        "mapping": [
+          1,
+          3,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.889711811012699,
+        "cost_vnd": 130413.54927228023,
+        "cost_gap_vs_budget_vnd": -2963.9049744490417,
+        "cost_gap_upper_95_one_sided_vnd": 11448.632444637482,
+        "eligible": false,
+        "ipw_value_m3": 7.839306358381503,
+        "ipw_cost_vnd": 124320.23121387283
+      },
+      {
+        "mapping": [
+          1,
+          3,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.15247497888454,
+        "cost_vnd": 120470.84780175287,
+        "cost_gap_vs_budget_vnd": -12906.606444976418,
+        "cost_gap_upper_95_one_sided_vnd": 378.23228422639295,
+        "eligible": false,
+        "ipw_value_m3": 8.419154270293683,
+        "ipw_cost_vnd": 121432.56619496593
+      },
+      {
+        "mapping": [
+          1,
+          3,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 7.999862499114209,
+        "cost_vnd": 106837.86818848156,
+        "cost_gap_vs_budget_vnd": -26539.58605824773,
+        "cost_gap_upper_95_one_sided_vnd": -12789.156015439727,
+        "eligible": true,
+        "ipw_value_m3": 7.880635838150289,
+        "ipw_cost_vnd": 103462.96965317919
+      },
+      {
+        "mapping": [
+          2,
+          1,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 8.032584829568826,
+        "cost_vnd": 262807.97865184455,
+        "cost_gap_vs_budget_vnd": 129430.52440511527,
+        "cost_gap_upper_95_one_sided_vnd": 144083.42624543555,
+        "eligible": false,
+        "ipw_value_m3": 8.169875564291782,
+        "ipw_cost_vnd": 269091.9867443488
+      },
+      {
+        "mapping": [
+          2,
+          1,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.295347997440667,
+        "cost_vnd": 252865.2771813172,
+        "cost_gap_vs_budget_vnd": 119487.8229345879,
+        "cost_gap_upper_95_one_sided_vnd": 133284.0327150493,
+        "eligible": false,
+        "ipw_value_m3": 8.749723476203961,
+        "ipw_cost_vnd": 266204.3217254419
+      },
+      {
+        "mapping": [
+          2,
+          1,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.142735517670335,
+        "cost_vnd": 239232.29756804588,
+        "cost_gap_vs_budget_vnd": 105854.84332131657,
+        "cost_gap_upper_95_one_sided_vnd": 120426.45549251727,
+        "eligible": false,
+        "ipw_value_m3": 8.211205044060568,
+        "ipw_cost_vnd": 248234.7251836551
+      },
+      {
+        "mapping": [
+          2,
+          2,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.978282192353846,
+        "cost_vnd": 143320.15571725665,
+        "cost_gap_vs_budget_vnd": 9942.701470527376,
+        "cost_gap_upper_95_one_sided_vnd": 15471.293465426585,
+        "eligible": false,
+        "ipw_value_m3": 7.576059869067649,
+        "ipw_cost_vnd": 135128.01084023254
+      },
+      {
+        "mapping": [
+          2,
+          2,
+          2
+        ],
+        "uniform": true,
+        "value_m3": 8.241045360225687,
+        "cost_vnd": 133377.4542467293,
+        "cost_gap_vs_budget_vnd": 0.0,
+        "cost_gap_upper_95_one_sided_vnd": 0.0,
+        "eligible": true,
+        "ipw_value_m3": 8.155907780979826,
+        "ipw_cost_vnd": 132240.34582132567
+      },
+      {
+        "mapping": [
+          2,
+          2,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.088432880455356,
+        "cost_vnd": 119744.47463345797,
+        "cost_gap_vs_budget_vnd": -13632.979613271315,
+        "cost_gap_upper_95_one_sided_vnd": -9958.113475054206,
+        "eligible": true,
+        "ipw_value_m3": 7.617389348836434,
+        "ipw_cost_vnd": 114270.74927953891
+      },
+      {
+        "mapping": [
+          2,
+          3,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.946759599133152,
+        "cost_vnd": 64834.71224726375,
+        "cost_gap_vs_budget_vnd": -68542.74199946554,
+        "cost_gap_upper_95_one_sided_vnd": -59403.59730341456,
+        "eligible": true,
+        "ipw_value_m3": 7.958025853309125,
+        "ipw_cost_vnd": 61867.348016025055
+      },
+      {
+        "mapping": [
+          2,
+          3,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.209522767004994,
+        "cost_vnd": 54892.01077673637,
+        "cost_gap_vs_budget_vnd": -78485.44346999291,
+        "cost_gap_upper_95_one_sided_vnd": -71493.25934215175,
+        "eligible": true,
+        "ipw_value_m3": 8.537873765221303,
+        "ipw_cost_vnd": 58979.68299711816
+      },
+      {
+        "mapping": [
+          2,
+          3,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.056910287234661,
+        "cost_vnd": 41259.03116346506,
+        "cost_gap_vs_budget_vnd": -92118.42308326422,
+        "cost_gap_upper_95_one_sided_vnd": -84580.68953119537,
+        "eligible": true,
+        "ipw_value_m3": 7.999355333077909,
+        "ipw_cost_vnd": 41010.08645533142
+      },
+      {
+        "mapping": [
+          3,
+          1,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.951007804434078,
+        "cost_vnd": 221548.94748837952,
+        "cost_gap_vs_budget_vnd": 88171.49324165023,
+        "cost_gap_upper_95_one_sided_vnd": 104467.37737975163,
+        "eligible": false,
+        "ipw_value_m3": 8.19393063583815,
+        "ipw_cost_vnd": 228081.90028901733
+      },
+      {
+        "mapping": [
+          3,
+          1,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.21377097230592,
+        "cost_vnd": 211606.24601785213,
+        "cost_gap_vs_budget_vnd": 78228.79177112282,
+        "cost_gap_upper_95_one_sided_vnd": 93689.87857876818,
+        "eligible": false,
+        "ipw_value_m3": 8.77377854775033,
+        "ipw_cost_vnd": 225194.23527011042
+      },
+      {
+        "mapping": [
+          3,
+          1,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.061158492535588,
+        "cost_vnd": 197973.2664045808,
+        "cost_gap_vs_budget_vnd": 64595.81215785151,
+        "cost_gap_upper_95_one_sided_vnd": 80661.59752403595,
+        "eligible": false,
+        "ipw_value_m3": 8.235260115606936,
+        "ipw_cost_vnd": 207224.63872832368
+      },
+      {
+        "mapping": [
+          3,
+          2,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.896705167219101,
+        "cost_vnd": 102061.12455379161,
+        "cost_gap_vs_budget_vnd": -31316.329692937677,
+        "cost_gap_upper_95_one_sided_vnd": -23852.159823309998,
+        "eligible": true,
+        "ipw_value_m3": 7.600114940614016,
+        "ipw_cost_vnd": 94117.92438490114
+      },
+      {
+        "mapping": [
+          3,
+          2,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.15946833509094,
+        "cost_vnd": 92118.42308326422,
+        "cost_gap_vs_budget_vnd": -41259.03116346506,
+        "cost_gap_upper_95_one_sided_vnd": -36462.15761257001,
+        "eligible": true,
+        "ipw_value_m3": 8.179962852526195,
+        "ipw_cost_vnd": 91230.25936599424
+      },
+      {
+        "mapping": [
+          3,
+          2,
+          3
+        ],
+        "uniform": false,
+        "value_m3": 8.006855855320609,
+        "cost_vnd": 78485.44346999291,
+        "cost_gap_vs_budget_vnd": -54892.01077673637,
+        "cost_gap_upper_95_one_sided_vnd": -49096.97719663808,
+        "eligible": true,
+        "ipw_value_m3": 7.641444420382801,
+        "ipw_cost_vnd": 73260.6628242075
+      },
+      {
+        "mapping": [
+          3,
+          3,
+          1
+        ],
+        "uniform": false,
+        "value_m3": 7.865182573998404,
+        "cost_vnd": 23575.681083798692,
+        "cost_gap_vs_budget_vnd": -109801.7731629306,
+        "cost_gap_upper_95_one_sided_vnd": -100220.9809305067,
+        "eligible": true,
+        "ipw_value_m3": 7.982080924855493,
+        "ipw_cost_vnd": 20857.26156069364
+      },
+      {
+        "mapping": [
+          3,
+          3,
+          2
+        ],
+        "uniform": false,
+        "value_m3": 8.127945741870244,
+        "cost_vnd": 13632.979613271315,
+        "cost_gap_vs_budget_vnd": -119744.47463345797,
+        "cost_gap_upper_95_one_sided_vnd": -112326.94496585072,
+        "eligible": true,
+        "ipw_value_m3": 8.56192883676767,
+        "ipw_cost_vnd": 17969.59654178674
+      },
+      {
+        "mapping": [
+          3,
+          3,
+          3
+        ],
+        "uniform": true,
+        "value_m3": 7.975333262099913,
+        "cost_vnd": 0.0,
+        "cost_gap_vs_budget_vnd": -133377.4542467293,
+        "cost_gap_upper_95_one_sided_vnd": -125630.5637872249,
+        "eligible": true,
+        "ipw_value_m3": 8.023410404624277,
+        "ipw_cost_vnd": 0.0
+      }
+    ]
+  },
+  "budget_scenarios_development_only": {
+    "0.75": {
+      "budget_factor": 0.75,
+      "reference_budget_vnd_per_household": 100033.09068504698,
+      "n_candidates": 27,
+      "n_eligible": 8,
+      "n_personalized_eligible": 7,
+      "best_uniform_mapping": [
+        3,
+        3,
+        3
+      ],
+      "selected_mapping": [
+        2,
+        3,
+        2
+      ],
+      "personalized_selected": true
+    },
+    "1.25": {
+      "budget_factor": 1.25,
+      "reference_budget_vnd_per_household": 166721.8178084116,
+      "n_candidates": 27,
+      "n_eligible": 15,
+      "n_personalized_eligible": 13,
+      "best_uniform_mapping": [
+        2,
+        2,
+        2
+      ],
+      "selected_mapping": [
+        2,
+        3,
+        2
+      ],
+      "personalized_selected": true
+    }
+  }
+}
