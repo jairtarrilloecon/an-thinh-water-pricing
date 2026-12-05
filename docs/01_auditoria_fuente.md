@@ -10,6 +10,8 @@ El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pd
 
 ## Resultados de la auditoría automatizada
 
+Las etiquetas Stata del panel definen `C` como consumo mensual en **m³**, `p` como precio por m³ **normalizado**, `group` como grupo experimental y `Nd` como **personas-día trimestrales**. `lnC` y `lnP` son logaritmos de `C` y `p`; las 51 870 filas con `C` y las 51 975 con `p` reproducen esas transformaciones sin discrepancias a una tolerancia de 10⁻⁵. `share_in_any` y `share_out_any` proceden del monitoreo del intercambio de agua; no son variables anteriores al tratamiento. El historial largo usa `consume` para consumo mensual y el archivo administrativo aporta `first_connection`, el mes de conexión. No usaremos los rezagos `lnC_1` creados durante 2016 como información disponible para una asignación inicial.
+
 | Control | Resultado |
 |---|---:|
 | Filas del panel principal | 52 011 |
@@ -28,8 +30,13 @@ El [artículo](https://documents1.worldbank.org/curated/en/321751586281645715/pd
 | Hogares asignados enlazados al historial largo | 1 451 |
 | Desviaciones del calendario de precios de 2016 | 0 |
 | Meses de resultado con precio relativo distinto de 1 | 0 |
+| Registros de 2016 con consumo superior a 50 m³ | 21, de 18 hogares |
+| Registros de 2016 con consumo superior a 100 m³ | 3 |
+| Consumo máximo registrado en 2016 | 265 m³ |
 
 La tabla procede de `outputs/audit_summary.json`, regenerado por `src/audit.py`. Los tres hogares sin brazo y las 36 filas sin mes se mantendrán fuera de la tabla analítica; no son pruebas de duplicación en fechas válidas. El artículo informa que excluyó a tres hogares con consumos superiores a 50 m³ durante al menos cinco meses por posible actividad comercial, pero el panel público deja sin consumo a los tres no asignados y no permite confirmar individualmente que sean los mismos. Los 23 sin `Nd` sí tienen tratamiento, consumos previos y los cinco resultados principales. Las observaciones previas varían entre tres y seis meses, de modo que el predictor de uso previo requerirá una definición que no confunda meses no observados con consumo cero.
+
+Una comprobación individual del registro de **265 m³** mostró consumos de 1–6 m³ en los meses próximos de ese mismo hogar. Esto es una señal para investigar lectura, captura o facturación acumulada, **no prueba de error**. No alteraremos ese dato en el análisis principal sin evidencia externa; el valor de la regla y el costo del subsidio deberán tener una sensibilidad predefinida a consumos extremos, documentada antes de abrir resultados por grupo.
 
 ### Balance previo y monitoreo
 

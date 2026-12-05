@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import duckdb
+import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency, f_oneway
 
@@ -34,6 +35,7 @@ def audit() -> dict:
     observed_pre_months = pre.groupby("hhcode").C.count()
     observed_post_months = post.groupby("hhcode").C.count()
     observed_first_year_months = first_year.groupby("hhcode").C.count()
+    high_first_year = first_year.loc[first_year.C.gt(50)]
     household = assigned.groupby("hhcode").agg(arm=("group", "first"))
     household["monitored"] = household.index.isin(monitored_ids)
     household["mean_pre_m3"] = pre.groupby("hhcode").C.mean()
@@ -111,6 +113,16 @@ def audit() -> dict:
         "first_year_rows": len(first_year),
         "first_year_missing_consumption_rows": int(first_year.C.isna().sum()),
         "first_year_households_with_12_consumption_months": int(observed_first_year_months.eq(12).sum()),
+        "first_year_consumption_max_m3": float(first_year.C.max()),
+        "first_year_rows_above_50_m3": int(first_year.C.gt(50).sum()),
+        "first_year_households_with_month_above_50_m3": int(high_first_year.hhcode.nunique()),
+        "first_year_rows_above_100_m3": int(first_year.C.gt(100).sum()),
+        "log_consumption_mismatches": int((~np.isclose(
+            main.loc[main.C.notna(), "lnC"], np.log(main.loc[main.C.notna(), "C"]), atol=1e-5
+        )).sum()),
+        "log_price_mismatches": int((~np.isclose(
+            main.loc[main.p.notna(), "lnP"], np.log(main.loc[main.p.notna(), "p"]), atol=1e-5
+        )).sum()),
         "transition_prior_months_missing_consumption": {
             "2015-12": int(assigned.loc[assigned.year.eq(2015) & assigned.month.eq(12), "C"].isna().sum()),
             "2016-06": int(assigned.loc[assigned.year.eq(2016) & assigned.month.eq(6), "C"].isna().sum()),
@@ -128,6 +140,8 @@ def audit() -> dict:
     assert observed_post_months.eq(5).all()
     assert summary["outcome_months_with_nonunit_relative_price"] == 0
     assert observed_first_year_months.eq(12).all()
+    assert summary["log_consumption_mismatches"] == 0
+    assert summary["log_price_mismatches"] == 0
     assert len(assigned_ids & set(admin.hhcode)) == len(assigned_ids)
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
