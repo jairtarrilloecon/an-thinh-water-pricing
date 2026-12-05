@@ -1,0 +1,345 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.10965745",
+  "sample": "development_only; evaluation reserve unopened",
+  "split_sha256": "1ec9cbb686751d3e14b479f1449f21839e731abd6fa13c3c1a4602da918ab24d",
+  "n_development": 1039,
+  "n_evaluation_reserved": 446,
+  "outcome": "household average monthly C, January-May 2017, processed panel m3",
+  "primary": {
+    "means": {
+      "1": {
+        "n": 346,
+        "mean": 8.051156069364161,
+        "sd": 5.564964038211411,
+        "ci95_individual": [
+          7.462720896607422,
+          8.6395912421209
+        ]
+      },
+      "2": {
+        "n": 347,
+        "mean": 8.155907780979827,
+        "sd": 5.7855299338736925,
+        "ci95_individual": [
+          7.545038480049278,
+          8.766777081910377
+        ]
+      },
+      "3": {
+        "n": 346,
+        "mean": 8.023410404624277,
+        "sd": 5.436996287039631,
+        "ci95_individual": [
+          7.448506447029219,
+          8.598314362219336
+        ]
+      }
+    },
+    "contrasts": {
+      "1_minus_2": {
+        "difference_m3_per_month": -0.10475171161566171,
+        "standard_error": 0.4318629695688365,
+        "ci95_individual": [
+          -0.9521776107590076,
+          0.7426741875276841
+        ],
+        "p_individual": 0.808396022055695,
+        "p_holm_family_of_three": 1.0
+      },
+      "1_minus_3": {
+        "difference_m3_per_month": 0.027745664739885698,
+        "standard_error": 0.4188658024930792,
+        "ci95_individual": [
+          -0.7941764594294534,
+          0.8496677889092248
+        ],
+        "p_individual": 0.9471995428973348,
+        "p_holm_family_of_three": 1.0
+      },
+      "2_minus_3": {
+        "difference_m3_per_month": 0.13249737635554742,
+        "standard_error": 0.4271121236422525,
+        "ci95_individual": [
+          -0.7056061447079032,
+          0.9706008974189981
+        ],
+        "p_individual": 0.7564584528921108,
+        "p_holm_family_of_three": 1.0
+      }
+    },
+    "global_hc3_f": 0.052515780866870275,
+    "global_hc3_p": 0.9488418731421387
+  },
+  "primary_global_permutation": {
+    "statistic_between_group_ss": 3.3853184454311425,
+    "permutations": 10000,
+    "seed": 20261205,
+    "p_plus_one": 0.9459054094590541
+  },
+  "sensitivity_monitoring": {
+    "means": {
+      "1": {
+        "n": 340,
+        "mean": 8.032058823529411,
+        "sd": 5.538266067008514,
+        "ci95_individual": [
+          7.441265296755938,
+          8.622852350302885
+        ]
+      },
+      "2": {
+        "n": 339,
+        "mean": 8.223008849557521,
+        "sd": 5.80435475443275,
+        "ci95_individual": [
+          7.602911217372225,
+          8.843106481742817
+        ]
+      },
+      "3": {
+        "n": 343,
+        "mean": 8.01720116618076,
+        "sd": 5.4548461508634025,
+        "ci95_individual": [
+          7.437874968386515,
+          8.596527363975005
+        ]
+      }
+    },
+    "contrasts": {
+      "1_minus_2": {
+        "difference_m3_per_month": -0.19095002602811156,
+        "standard_error": 0.4360678456614564,
+        "ci95_individual": [
+          -1.0466436674577437,
+          0.6647436154015205
+        ],
+        "p_individual": 0.6615583660445961,
+        "p_holm_family_of_three": 1.0
+      },
+      "1_minus_3": {
+        "difference_m3_per_month": 0.014857657348656156,
+        "standard_error": 0.4212872734904608,
+        "ci95_individual": [
+          -0.8118321450012385,
+          0.8415474596985508
+        ],
+        "p_individual": 0.9718735188369716,
+        "p_holm_family_of_three": 1.0
+      },
+      "2_minus_3": {
+        "difference_m3_per_month": 0.20580768337676772,
+        "standard_error": 0.4320648951914958,
+        "ci95_individual": [
+          -0.6420309893864468,
+          1.0536463561399823
+        ],
+        "p_individual": 0.6339377648081298,
+        "p_holm_family_of_three": 1.0
+      }
+    },
+    "global_hc3_f": 0.13744039346575682,
+    "global_hc3_p": 0.8716024550908713
+  },
+  "sensitivity_half_m3_to_zero": {
+    "means": {
+      "1": {
+        "n": 346,
+        "mean": 8.027745664739886,
+        "sd": 5.591062651223709,
+        "ci95_individual": [
+          7.436550843987013,
+          8.618940485492757
+        ]
+      },
+      "2": {
+        "n": 347,
+        "mean": 8.134870317002882,
+        "sd": 5.808287896823148,
+        "ci95_individual": [
+          7.52159810033662,
+          8.748142533669144
+        ]
+      },
+      "3": {
+        "n": 346,
+        "mean": 8.00057803468208,
+        "sd": 5.463990123591415,
+        "ci95_individual": [
+          7.422819768817346,
+          8.578336300546814
+        ]
+      }
+    },
+    "contrasts": {
+      "1_minus_2": {
+        "difference_m3_per_month": -0.10712465226299389,
+        "standard_error": 0.4337189578588132,
+        "ci95_individual": [
+          -0.9581924764063074,
+          0.7439431718803196
+        ],
+        "p_individual": 0.8049641718978198,
+        "p_holm_family_of_three": 1.0
+      },
+      "1_minus_3": {
+        "difference_m3_per_month": 0.0271676300578048,
+        "standard_error": 0.42088646835952587,
+        "ci95_individual": [
+          -0.7987195587487071,
+          0.8530548188643167
+        ],
+        "p_individual": 0.9485458672569436,
+        "p_holm_family_of_three": 1.0
+      },
+      "2_minus_3": {
+        "difference_m3_per_month": 0.1342922823207987,
+        "standard_error": 0.42899914824047125,
+        "ci95_individual": [
+          -0.7075140649387661,
+          0.9760986295803635
+        ],
+        "p_individual": 0.7543161312567094,
+        "p_holm_family_of_three": 1.0
+      }
+    },
+    "global_hc3_f": 0.05373868120646458,
+    "global_hc3_p": 0.9476823621429611
+  },
+  "sensitivity_cap_monthly_50_m3": {
+    "means": {
+      "1": {
+        "n": 346,
+        "mean": 8.051156069364161,
+        "sd": 5.564964038211411,
+        "ci95_individual": [
+          7.462720896607422,
+          8.6395912421209
+        ]
+      },
+      "2": {
+        "n": 347,
+        "mean": 8.153602305475506,
+        "sd": 5.7790340106039535,
+        "ci95_individual": [
+          7.543418881232491,
+          8.763785729718519
+        ]
+      },
+      "3": {
+        "n": 346,
+        "mean": 8.023410404624277,
+        "sd": 5.436996287039631,
+        "ci95_individual": [
+          7.448506447029219,
+          8.598314362219336
+        ]
+      }
+    },
+    "contrasts": {
+      "1_minus_2": {
+        "difference_m3_per_month": -0.1024462361113389,
+        "standard_error": 0.4316115236817672,
+        "ci95_individual": [
+          -0.9493787339400308,
+          0.7444862617173529
+        ],
+        "p_individual": 0.8124263794334269,
+        "p_holm_family_of_three": 1.0
+      },
+      "1_minus_3": {
+        "difference_m3_per_month": 0.027745664739885698,
+        "standard_error": 0.4188658024930792,
+        "ci95_individual": [
+          -0.7941764594294534,
+          0.8496677889092248
+        ],
+        "p_individual": 0.9471995428973348,
+        "p_holm_family_of_three": 1.0
+      },
+      "2_minus_3": {
+        "difference_m3_per_month": 0.13019190085122462,
+        "standard_error": 0.4268578792200955,
+        "ci95_individual": [
+          -0.7074127274540354,
+          0.9677965291564847
+        ],
+        "p_individual": 0.7604269728705502,
+        "p_holm_family_of_three": 1.0
+      }
+    },
+    "global_hc3_f": 0.050658824151691144,
+    "global_hc3_p": 0.9506052926023749
+  },
+  "sensitivity_pre_adjusted": {
+    "n_comparable_history": 919,
+    "imputation_mean_development": 7.340587595212187,
+    "contrasts": {
+      "1_minus_2": {
+        "difference_m3_per_month": -0.26650637546151573,
+        "ci95_individual": [
+          -0.9431678818919649,
+          0.41015513096893347
+        ],
+        "p_individual": 0.4397898902963287
+      },
+      "1_minus_3": {
+        "difference_m3_per_month": 0.029364133889309967,
+        "ci95_individual": [
+          -0.6274683931760471,
+          0.6861966609546669
+        ],
+        "p_individual": 0.9301128278693828
+      },
+      "2_minus_3": {
+        "difference_m3_per_month": 0.2958705093508257,
+        "ci95_individual": [
+          -0.40421738216795855,
+          0.99595840086961
+        ],
+        "p_individual": 0.4071319920021462
+      }
+    }
+  },
+  "secondary_2016_usage_m3_per_month": {
+    "1": {
+      "n": 346,
+      "mean": 8.22410886319846,
+      "sd": 5.466201137892923
+    },
+    "2": {
+      "n": 347,
+      "mean": 7.832612872238232,
+      "sd": 4.981344601237271
+    },
+    "3": {
+      "n": 346,
+      "mean": 7.555394990366089,
+      "sd": 4.877565202772639
+    }
+  },
+  "secondary_2016_analytical_subsidy_vnd_per_household": {
+    "1": {
+      "n": 346,
+      "mean": 331544.8699421965,
+      "sd": 220793.99496735062
+    },
+    "2": {
+      "n": 347,
+      "mean": 132240.34582132564,
+      "sd": 96512.06356966696
+    },
+    "3": {
+      "n": 346,
+      "mean": 0.0,
+      "sd": 0.0
+    }
+  },
+  "limits": [
+    "Three original randomized households cannot be recovered after post-assignment exclusion.",
+    "Sharing water may violate no-interference; effects refer to the observed experimental mix.",
+    "C=0.5 sometimes replaces historical zeros, but not all such values are proven zeros.",
+    "2016 subsidy is 5300*C*(1-p), omitting possible retroactive credits and actual settlements.",
+    "Individual 95% intervals are not multiplicity-adjusted; Holm adjustment applies only to p-values."
+  ]
+}

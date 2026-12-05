@@ -2,7 +2,7 @@
 
 Investigación reproducible sobre tres calendarios de descuentos asignados al azar a hogares conectados a la empresa de agua An Thinh, Vietnam. La pregunta es si una regla sencilla, fijada con información anterior a 2016, puede aumentar el consumo medio de agua entubada entre enero y mayo de 2017 frente a una política uniforme, con el mismo presupuesto de subsidios de 2016.
 
-**Estado:** fuente auditada, protocolo de efectos aprobado y evaluación independiente reservada. Aún no se estimaron efectos, no se entrenó una regla y no existe recomendación de política.
+**Estado:** fuente auditada y [primeros efectos experimentales](docs/03_resultados_efectos.md) calculados en desarrollo. Los 446 hogares de evaluación permanecen reservados; aún no se entrenó ni evaluó una regla y no existe recomendación de política.
 
 ## Fuente y límites
 
@@ -32,6 +32,16 @@ La auditoría se reprodujo desde un clon limpio con el mismo resultado agregado.
 ```
 
 `src/split.py` lee únicamente identificador y brazo, sin consumo ni resultados. Divide por hogares dentro de cada brazo: **1 039 de desarrollo** y **446 de evaluación reservada**. El archivo individual de partición queda en `data/derived/` y se ignora en Git; [`outputs/split_summary.json`](outputs/split_summary.json) publica los tamaños y la huella del reparto. Los primeros efectos se estimarán solo en desarrollo para que los resultados de evaluación no guíen la regla. El [protocolo aprobado](docs/02_protocolo_efectos.md) explica esta decisión y las sensibilidades.
+
+## Reproducir los primeros efectos
+
+```bash
+.venv/bin/python src/effects.py
+.venv/bin/python src/plot_effects.py
+.venv/bin/python -m pytest -q tests/test_split.py tests/test_effects.py
+```
+
+Los resultados agregados se guardan en [`outputs/effects_development.json`](outputs/effects_development.json) y la figura en [`outputs/fig_effects_development.png`](outputs/fig_effects_development.png). Su lectura económica y límites están en [`docs/03_resultados_efectos.md`](docs/03_resultados_efectos.md). Los intervalos del 95 % de la figura son individuales; los valores *p* de las tres comparaciones se ajustaron por Holm.
 
 ## Decisiones ya fijadas
 
