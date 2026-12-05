@@ -26,6 +26,10 @@ Los datos son mensuales, pero la inferencia no tratará los cinco meses de cada 
 
 El consumo previo no se usará para decidir si un efecto «existe». Como comprobación de precisión, se repetirá la regresión con media de consumo de julio–diciembre de 2015, número de meses previos observados y meses desde primera conexión al 31 de diciembre de 2015. Estas tres variables son anteriores a 2016; la tabla ajustada será secundaria. No se incluirán `Nd`, datos de la encuesta de finales de 2016 ni consumos de 2016 como controles del efecto de asignación.
 
+### Precisión orientativa antes de observar el resultado
+
+Usando **solo la dispersión anterior al experimento** (`outputs/audit_summary.json`) y los tamaños de los brazos, la fórmula `SE ≈ √(sₐ²/nₐ + sᵦ²/nᵦ)` da errores estándar aproximados de **0,299–0,306 m³/mes** para una diferencia entre dos grupos. Un intervalo normal bilateral del 95 % tendría semiancho de aproximadamente **0,59–0,60 m³/mes** si la dispersión futura fuera semejante. Bajo esa misma hipótesis, una comparación individual sin corrección por pruebas múltiples tendría cerca de 80 % de potencia para diferencias de **0,84–0,86 m³/mes**. Son cálculos de planificación, **no efectos observados ni una garantía de potencia**: la dispersión de 2017, la selección de los tres hogares, los valores extremos y el ajuste de Holm pueden cambiar la precisión. Un intervalo que abarque cero no demostrará ausencia de efecto.
+
 ## Sensibilidades fijadas antes de ver efectos
 
 1. **Muestra del artículo:** repetir la comparación en los 1 462 hogares con `Nd`, sin usar `Nd` como predictor. La diferencia frente a la muestra principal señala posible sensibilidad a los 23 hogares adicionales; no demuestra que la selección sea inocua.
