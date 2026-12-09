@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparación de políticas · An Thinh</title>
+  <style id="font-css">__FONT_CSS__</style>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #1d2c34; font-family: "Latin Modern Roman", Georgia, serif; }
+    main { width: min(100%, 1280px); margin: 0 auto; }
+    svg { display: block; width: 100%; height: auto; background: #fff; }
+    .tooltip { position: fixed; z-index: 5; visibility: hidden; pointer-events: none; width: 270px; padding: 12px 14px; background: #fff; border: 1px solid #a8b6bd; box-shadow: 0 5px 24px #26374324; font-size: 16px; line-height: 1.35; }
+    .tooltip strong { font-size: 18px; }
+    .tooltip small { color: #657681; font-size: 14px; }
+    .tooltip div { margin-top: 7px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg id="chart" viewBox="0 0 1280 650" role="img" aria-labelledby="chart-title chart-description"></svg>
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+  </main>
+  <script type="application/json" id="chart-data">__CHART_DATA__</script>
+  <script>__D3_BUNDLE__</script>
+  <script>__CHART_JS__</script>
+</body>
+</html>

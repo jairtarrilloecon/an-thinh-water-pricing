@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Costo calculado y consumo posterior · An Thinh</title>
+  <style id="font-css">__FONT_CSS__</style>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #1e2931; font-family: "Latin Modern Roman", Georgia, serif; }
+    .wrap { width: min(100%, 1280px); margin: 0 auto; }
+    #chart { display: block; width: 100%; height: auto; background: #fff; }
+    .tooltip { position: fixed; z-index: 2; width: 275px; pointer-events: none; padding: 13px 15px; background: #fff; border: 1px solid #b9c4c7; box-shadow: 0 5px 22px #20343a24; font-size: 16px; line-height: 1.33; visibility: hidden; }
+    .tooltip strong { font-size: 18px; }
+    .tooltip .row { margin-top: 8px; }
+    .tooltip .muted { color: #62717b; font-size: 14px; }
+    @media (max-width: 700px) { .wrap { width: 100%; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <svg id="chart" viewBox="0 0 1280 700" role="img" aria-labelledby="chart-title chart-description"></svg>
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+  </main>
+  <script type="application/json" id="chart-data">__CHART_DATA__</script>
+  <script>__D3_BUNDLE__</script>
+  <script>__CHART_JS__</script>
+</body>
+</html>

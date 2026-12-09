@@ -1,0 +1,3 @@
+outputs/evaluation_chart_data.csv -text whitespace=cr-at-eol
+outputs/fig_effects_development.svg whitespace=-trailing-space
+outputs/fig_evaluation_policy.svg whitespace=-trailing-space

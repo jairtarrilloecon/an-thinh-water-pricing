@@ -13,108 +13,201 @@
 \usepackage{enumitem}
 \usepackage{needspace}
 \usepackage{float}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
 \geometry{left=2.45cm,right=2.45cm,top=2.4cm,bottom=2.4cm}
 \newunicodechar{¿}{\textquestiondown}
 \newunicodechar{¡}{\textexclamdown}
 \newunicodechar{·}{\textperiodcentered}
-\setlength{\parindent}{1.5em}
-\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{0.18em}
 \setlength{\emergencystretch}{2em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
 \raggedbottom
-\setlist[itemize]{leftmargin=1.45em,itemsep=0.2em,topsep=0.2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\renewcommand{\arraystretch}{1.14}
+\setlist[itemize]{label=\textbullet,labelindent=0pt,labelwidth=.42cm,labelsep=.18cm,leftmargin=.60cm,align=left,itemsep=.25em,topsep=.3em,parsep=0pt}
+\titleformat{name=\section,numberless}[block]
+  {\Large\bfseries\centering\color{black}}{}{0pt}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{.8\baselineskip}
+\addto\captionsspanish{\renewcommand{\contentsname}{ÍNDICE}}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{}
+\setcounter{tocdepth}{2}
+\cftsetindents{section}{0cm}{1.4cm}
+\cftsetindents{subsection}{1.55cm}{.8cm}
+\newcounter{seccioninforme}
+\newcounter{apartado}
+\newcommand{\seccionmayor}[1]{%
+  \par\Needspace{7\baselineskip}\stepcounter{seccioninforme}\setcounter{apartado}{0}%
+  \section*{\Roman{seccioninforme}.\enspace #1}\phantomsection%
+  \addcontentsline{toc}{section}{\protect\numberline{\Roman{seccioninforme}.}#1}}
+\newenvironment{apartado}[1]{%
+  \par\Needspace{5\baselineskip}\stepcounter{apartado}%
+  \begin{list}{}{\setlength{\leftmargin}{1.15cm}%
+    \setlength{\rightmargin}{0pt}\setlength{\labelwidth}{.72cm}%
+    \setlength{\labelsep}{.20cm}\setlength{\listparindent}{0pt}%
+    \setlength{\parsep}{.18em}\setlength{\topsep}{.32em}%
+    \renewcommand{\makelabel}[1]{##1\hfil}}%
+  \item[\textbf{\romannumeral\value{apartado})}]\setlength{\parindent}{0pt}%
+  \phantomsection\addcontentsline{toc}{subsection}{\protect\numberline{\romannumeral\value{apartado})}#1}%
+  {\large\bfseries #1}\par\nobreak
+}{\par\end{list}}
+\captionsetup{justification=raggedright,singlelinecheck=false}
 \newcommand{\vnd}{\,\text{VND}}
 \begin{document}
 \hypersetup{pageanchor=false}
 \thispagestyle{empty}
 \begin{titlepage}
 \centering
-\vspace*{2.8cm}
-{\LARGE ¿A quién conviene ofrecer un descuento de agua?\par}
+\vspace*{4.1cm}
+{\LARGE\bfseries ¿A quién conviene ofrecer un descuento de agua?\par}
 \vspace{.7cm}
 {\large Una regla económica evaluada con asignación aleatoria y datos reservados\par}
-\vspace{1.25cm}
+\vspace{2cm}
 {\large Jair Tarrillo\par}
 \vspace{.4cm}
-{5 de diciembre de 2026\par}
-\vspace{2.3cm}
-\begin{minipage}{.82\textwidth}
-\begin{center}\textbf{Resumen}\end{center}
-En un experimento de precios de agua en An Thinh, Vietnam, tres calendarios de descuento fueron asignados al azar. Se aprendió una regla simple de asignación con 1\,039 hogares y se evaluó una sola vez con otros 446, reservados de antemano. La regla reduce el costo analítico estimado del subsidio frente a ofrecer un descuento moderado a todos; su ventaja estimada en consumo posterior es positiva, pero imprecisa y no supera el criterio de evidencia fijado antes de evaluar. El informe separa resultados observados, costos calculados y los límites de una decisión de política real.
-\end{minipage}
+{8 de diciembre de 2026\par}
 \vfill
-\begin{minipage}{.82\textwidth}
-\footnotesize\textit{Fuente de datos:} Do y Jacoby, paquete de réplica abierto, DOI \href{https://doi.org/10.5281/zenodo.10965745}{10.5281/zenodo.10965745}, CC BY 4.0. Los microdatos se descargan de la fuente original y no se redistribuyen en este repositorio.
-\end{minipage}
+{\small Proyecto de economía aplicada · An Thinh, Vietnam\par}
 \end{titlepage}
 \hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\section*{RESUMEN}
+En una zona rural de Vietnam, el agua por tubería era un servicio reciente. La empresa An Thinh probó distintas rebajas en la tarifa durante 2016: unos hogares recibieron descuentos fuertes, otros uno moderado y otros pagaron el precio completo. El grupo de cada hogar se eligió al azar. Cuando las rebajas terminaron, todos volvieron a pagar la tarifa completa. Nos preguntamos si usar el consumo anterior de cada hogar para elegir su descuento permitiría gastar menos y mantener un mayor uso del agua después. Con datos de 1\,039 hogares diseñamos un criterio sencillo: ofrecer el descuento moderado a quienes antes consumían poco o no tenían un historial comparable, y no ofrecerlo a quienes consumían mucho. Lo evaluamos en otros 446 hogares que habíamos reservado. Frente a dar el descuento moderado a todos, el subsidio habría costado \textbf{87\,119 VND menos por hogar}, según nuestra fórmula. El consumo posterior estimado fue \textbf{0,466 m$^3$ mayor por hogar y mes}, pero su intervalo de confianza del 95\% va de --0,327 a +1,260 m$^3$. Ese rango incluye la posibilidad de que no haya mejora. La propuesta reduce el costo \emph{calculado}, pero no demuestra un aumento del consumo. Ese costo no es un pago observado, y consumir más tampoco equivale por sí solo a vivir mejor.
+\par\bigskip\noindent{\small\textit{Fuente de datos:} Do y Jacoby, paquete de réplica abierto, DOI \href{https://doi.org/10.5281/zenodo.10965745}{10.5281/zenodo.10965745}, CC BY 4.0. Los microdatos se descargan de la fuente original y no se redistribuyen en este repositorio.}
+\clearpage
+\begingroup
+\renewcommand{\contentsname}{\makebox[\textwidth][c]{ÍNDICE}}
+\tableofcontents
+\endgroup
+\clearpage
 \pagenumbering{arabic}
 
-\section{La decisión detrás de la tarifa}
+\seccionmayor{INTRODUCCIÓN}
 
-Pensemos en tres hogares de una misma comunidad en enero de 2017. Vuelven a enfrentar la misma tarifa relativa de agua, pero uno había recibido un descuento intenso durante 2016; otro, un descuento solo en la segunda mitad del año; el tercero, ninguno. Si ahora pagan el mismo precio, ¿queda alguna diferencia en cuánto usan la red? Y si se quisiera repetir una de esas ofertas, ¿a quién convendría dirigirla?
+En tres aldeas de Vietnam, la red de agua había llegado en 2012 y empezaba a sustituir la recolección de lluvia. La empresa que suministraba el servicio, An Thinh, y los investigadores querían entender cómo respondían las familias al precio del agua. Durante 2016 asignaron al azar a los hogares tres formas de pagar: una con rebajas fuertes, otra con una rebaja moderada y otra sin rebaja. En enero de 2017 terminaron los descuentos y todos volvieron a pagar la tarifa completa. Entonces se podía observar si los hogares que habían pagado menos seguían usando más agua después de terminar la ayuda \cite{dojacoby}.
 
-La primera intuición es ofrecer más descuento allí donde haya más consumo potencial. Pero esa decisión tiene un costo de oportunidad: el dinero que se gasta en un hogar no se usa en otro. Una regla puede reducir el subsidio y, aun así, no aumentar el uso de agua una vez concluida la promoción. Esta investigación pregunta si la información previa del hogar permite mejorar esa decisión bajo un presupuesto declarado. No es un ejercicio de optimizar una tabla por optimizarla: el resultado importa porque cambiaría qué hogares reciben una tarifa rebajada.
+Hay una segunda pregunta de política pública. Si el dinero para ofrecer descuentos es limitado, ¿conviene aplicar el descuento moderado a todos o elegirlo según lo que cada hogar consumía antes del experimento? Un hogar que ya usaba mucha agua podría responder de otra manera que uno que usaba poca. La diferencia, sin embargo, hay que comprobarla: el consumo pasado por sí solo no dice qué habría ocurrido con cada descuento.
 
-El estudio original de Do y Jacoby analiza la persistencia de la demanda y estrategias de precio para un servicio nuevo; nuestra contribución es distinta y más acotada: \textbf{aprender y evaluar fuera de muestra una regla de asignación entre los calendarios realmente observados}, sin afirmar que se haya implementado en la empresa \cite{dojacoby}. La asignación aleatoria ofrece una oportunidad poco común para preguntar por los efectos del precio; la evaluación reservada evita declarar una victoria solo porque una regla se acomodó a los hogares usados para diseñarla.
+Probamos una forma de elegir el descuento según el consumo anterior de cada hogar. Con la fórmula de costos de este estudio, esa opción cuesta menos que dar el descuento moderado a todos. Parece producir algo más de consumo después de los descuentos, pero la diferencia es demasiado incierta para afirmarlo con seguridad.
 
-Llamaremos \textbf{grupo 1} al descuento intenso: durante enero--junio de 2016 se pagó la mitad de la tarifa y durante julio--diciembre una cuarta parte. El \textbf{grupo 2} pagó la tarifa completa durante el primer semestre y la mitad en el segundo. El \textbf{grupo 3} pagó la tarifa completa todo 2016. Desde enero hasta mayo de 2017, periodo principal de este estudio, los tres grupos enfrentaron la misma tarifa relativa. No se evalúan descuentos inventados ni cambios de precio posteriores a esa ventana.
+Elegir descuentos distintos para hogares distintos exige una razón clara. Aquí solo usamos información disponible \emph{antes} de los descuentos y comparamos nuestra propuesta con dar el mismo descuento a todos. También fijamos de antemano cuánto podía costar. Así podemos responder por separado si la propuesta reduce el costo calculado y si realmente aumenta el consumo.
 
-El objetivo que fijamos antes de estimar fue el \textbf{consumo medio mensual de agua entubada entre enero y mayo de 2017}. El presupuesto de referencia fue el costo esperado de asignar el grupo 2 a todos los hogares. Es un escenario de decisión, no el presupuesto histórico que observó la empresa. El costo analítico por hogar suma $5\,300\times C\times(1-p)$ en cada mes de 2016, donde $C$ es consumo y $p$ la fracción de tarifa pagada. La fuente describe créditos retroactivos, pero no ofrece una contabilidad individual de reembolsos; esta suma no debe leerse como pago fiscal efectivo.
+El estudio original de Do y Jacoby examina cómo cambia la demanda de este servicio nuevo ante distintos precios \cite{dojacoby}. Nuestra pregunta es más concreta: \textbf{¿puede una regla sencilla, construida con parte de los datos, funcionar también en hogares que no se usaron para diseñarla?} La empresa no aplicó nuestra regla. Evaluamos lo que habría ocurrido bajo ella aprovechando que los descuentos originales se asignaron al azar. Para no juzgarla solo con los hogares que ayudaron a crearla, reservamos otros para la prueba final.
 
-\section{La fuente y las decisiones que exige auditarla}
+\seccionmayor{CONTEXTO Y CALENDARIOS DE DESCUENTO}
 
-El paquete de réplica publicado en Zenodo contiene un panel mensual, historial anterior y un archivo administrativo de conexión. Se descargaron sus archivos con comprobación de huellas MD5. La unidad analítica es el \textbf{hogar}: primero se comprobó que cada clave hogar--año--mes válida aparece una sola vez; después se agregaron los cinco meses del resultado y los doce meses de costo de 2016. SQL deja visibles las transformaciones y Python ejecuta validaciones, estimación e incertidumbre. Se excluyó del flujo de análisis la encuesta de finales de 2016 porque sus variables son posteriores al inicio de la intervención y contiene identificadores personales.
+\begin{apartado}{Los precios observados}
 
-\begin{table}[H]
+Los tres grupos pagaron precios diferentes durante 2016. El \textbf{grupo 1} pagó la mitad de la tarifa de enero a junio y una cuarta parte de julio a diciembre. El \textbf{grupo 2} pagó el precio completo en el primer semestre y la mitad en el segundo. El \textbf{grupo 3} pagó el precio completo todo el año. En los cinco meses que van de enero a mayo de 2017, los tres grupos pagaron de nuevo la tarifa completa. Por eso miramos cuánto consumieron \emph{después} de los descuentos, no mientras los recibían. Nuestra regla solo puede elegir entre estos tres calendarios, porque son los que se probaron.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.98\linewidth]{../outputs/fig_price_calendar_d3.pdf}
+\captionof{figure}{Porcentaje de la tarifa completa que pagó cada grupo. Los descuentos se aplicaron en 2016; el consumo que evaluamos corresponde a enero--mayo de 2017, cuando todos pagaban la tarifa completa. Los colores muestran precios, no cambios en consumo.}
+\label{fig:calendario}
+\end{minipage}
+\par\smallskip
+
+\end{apartado}
+
+\begin{apartado}{Resultado y presupuesto de referencia}
+
+Antes de hacer los cálculos fijamos dos medidas. La primera es el resultado que queremos mejorar: \textbf{los metros cúbicos de agua que cada hogar usó por mes, en promedio, entre enero y mayo de 2017}. La segunda es el dinero que habría que cubrir por los descuentos. Para saber si una propuesta es asequible, la comparamos con una opción sencilla: dar a todos el descuento moderado del grupo 2. Ese costo sirve como límite de referencia; no es el presupuesto real de la empresa.
+
+El costo no aparece como un pago por hogar en los archivos. Lo calculamos a partir del consumo y la tarifa: para cada mes multiplicamos los metros cúbicos consumidos por 5\,300 VND y por la fracción del precio rebajada, $C\times 5\,300\times(1-p)$, donde $p$ es la fracción pagada. Después sumamos los doce meses de 2016. La documentación también menciona créditos retroactivos que no podemos reconstruir hogar por hogar. Por eso llamamos a esta cifra \emph{costo analítico} o \emph{subsidio calculado}.
+
+\end{apartado}
+
+\seccionmayor{DATOS Y AUDITORÍA}
+
+\begin{apartado}{Procedencia y unidad de análisis}
+
+Usamos los archivos que Do y Jacoby publicaron para que otros investigadores puedan repetir su estudio. Incluyen registros mensuales de consumo, datos anteriores al experimento e información administrativa sobre la conexión al agua. Verificamos que los archivos descargados fueran los originales mediante sus códigos MD5. Cada resultado de este informe corresponde a un \textbf{hogar}: comprobamos que no hubiera meses repetidos para un mismo hogar y después reunimos sus cinco meses de consumo posterior y los doce meses necesarios para calcular el costo de 2016. Las consultas SQL dejan visible cómo se organizan los datos; Python hace las comprobaciones y los cálculos estadísticos. No usamos la encuesta de finales de 2016 porque se levantó después de iniciar los descuentos y contiene datos personales.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
 \centering\small
 \begin{tabular}{@{}p{11.6cm}r@{}}
 \toprule
 Control de la fuente pública & Resultado\\
 \midrule
-Filas y hogares identificados en el panel principal & 52\,011; 1\,488\\
-Claves hogar--año--mes duplicadas entre fechas válidas & 0\\
-Hogares con brazo asignado y consumo completo en enero--mayo de 2017 & 1\,485\\
-Hogares con monitoreo trimestral utilizable & 1\,462\\
+Registros mensuales y hogares identificados & 52\,011; 1\,488\\
+Hogares con grupo asignado y consumo posterior completo & 1\,485\\
+Hogares usados para diseñar / evaluar la regla & 1\,039 / 446\\
+Meses repetidos para un mismo hogar y año & 0\\
+Hogares con datos adicionales de monitoreo trimestral & 1\,462\\
 Desviaciones del calendario de precios de 2016 & 0\\
 Meses de resultado con precio relativo distinto de uno & 0\\
 \bottomrule
 \end{tabular}
-\caption{Controles reproducibles de \texttt{src/audit.py} y \texttt{sql/01\_auditoria.sql}. Las 36 filas sin mes y los tres hogares sin brazo no entran en la tabla analítica.}
-\end{table}
+\captionof{table}{Comprobaciones que pueden repetirse con \texttt{src/audit.py} y \texttt{sql/01\_auditoria.sql}. Los 36 registros sin mes y los tres hogares sin grupo asignado no entran en el análisis principal.}
+\end{minipage}
+\par\smallskip
 
-La población principal de 1\,485 hogares no exige la variable trimestral de monitoreo que sí necesitan otros análisis del estudio original. La versión de 1\,462 hogares se examinó como sensibilidad de los efectos medios. Este cambio de muestra no es trivial: los tres hogares ausentes del grupo asignado fueron excluidos por los autores después de observar consumos extremos y el paquete público no permite recuperar su resultado por brazo. Por tanto, la inferencia no es exactamente la de los 1\,488 hogares inicialmente aleatorizados.
+\end{apartado}
 
-El panel también requiere una lectura cuidadosa del número $0,5$ m$^3$. Al contrastar julio de 2015 entre el historial y el panel, varios ceros históricos reaparecen como $0,5$ en el panel. No hay una regla pública que demuestre que \emph{todo} $0,5$ equivale a cero. Se conservó el panel procesado como resultado principal y se reservó una recodificación $0,5\mapsto 0$ como sensibilidad. Lecturas excepcionales, incluida una de 265 m$^3$ en 2016, no se borraron por sospecha: se probó aparte un tope mensual de 50 m$^3$. Ninguna de estas decisiones se tomó mirando qué regla ganaba en la muestra reservada.
+\begin{apartado}{Controles y decisiones de limpieza}
 
-\section{Antes de buscar una regla, ¿había una diferencia media?}
+El análisis principal usa 1\,485 hogares. Si exigiéramos además los registros de monitoreo trimestral que usa el estudio original para otras preguntas, quedarían 1\,462. También comprobamos los resultados con esa muestra menor. Hay un límite más importante: los autores retiraron a tres hogares después de observar consumos extremos, y los archivos públicos no permiten reconstruir sus resultados. Por eso nuestras conclusiones se refieren a los hogares que permanecen en los datos, no exactamente a los 1\,488 asignados originalmente al azar.
 
-En los 1\,039 hogares de desarrollo, el consumo posterior medio fue 8,05, 8,16 y 8,02 m$^3$ por mes para los grupos 1, 2 y 3. Las tres diferencias emparejadas por asignación aleatoria fueron pequeñas e imprecisas; el contraste global robusto dio $p=0,949$. Esto no prueba que los calendarios sean equivalentes: efectos moderados todavía caben en los intervalos. Sí anticipa que detectar una ventaja de personalizar será difícil con esta muestra.
+Al revisar los archivos encontramos una duda concreta: algunos meses que aparecen con consumo cero en los datos históricos figuran como $0,5$ m$^3$ en el registro mensual. No sabemos si \emph{todos} los valores $0,5$ representan un cero corregido. Mantuvimos los registros tal como fueron publicados y repetimos el análisis cambiando $0,5$ por cero para ver si la conclusión variaba. Hicimos algo parecido con consumos muy altos, incluido uno de 265 m$^3$ en 2016: no los borramos, sino que probamos por separado un límite de 50 m$^3$ al mes. Decidimos estas comprobaciones sin consultar los resultados de los 446 hogares reservados.
 
-La economía del caso exige mantener separados tres resultados: \emph{consumo observado}, \emph{costo de descuento calculado} y \emph{bienestar}. Solo los dos primeros pueden estudiarse con el panel público. Más metros cúbicos de la red no demuestran por sí mismos una mejora de salud ni un beneficio social neto. Tampoco disponemos de costos operativos individuales para calcular la ganancia del operador.
+\end{apartado}
 
-\section{Cómo se construyó la regla}
+\seccionmayor{DISEÑO DE LA EVALUACIÓN}
 
-Los hogares se dividieron por identificador dentro de cada brazo \textbf{antes} de estudiar los resultados: 1\,039 para desarrollo y 446 para evaluación. La partición, el protocolo, el umbral y la regla final tienen huellas digitales en el repositorio. Así, el segundo grupo no participó en la elección de variables, modelos ni umbrales.
+\begin{apartado}{Qué permite comparar el experimento}
 
-Se usó únicamente consumo histórico de enero--mayo de 2015 para hogares ya conectados al final de 2014 y con los cinco meses verificables. Otros hogares formaron una tercera categoría, sin fingir que su consumo anterior era cero. Esos meses preceden las intervenciones documentadas de mediados de 2015 y los anuncios individuales de descuentos, aunque no es posible descartar expectativas anteriores no documentadas.
+La asignación al azar es importante porque hace comparables a los grupos antes de recibir los descuentos. Así podemos estudiar si las diferencias de precio estuvieron relacionadas con diferencias posteriores de consumo. Pero nuestra propuesta va un paso más allá: intenta decidir qué descuento ofrecer a \emph{cada tipo de hogar} según lo que consumía antes. Para un mismo hogar solo observamos el resultado del calendario que recibió. Nunca vemos directamente cuánto habría consumido con los otros dos. Necesitamos estimar esos resultados posibles usando tanto la asignación aleatoria como la información previa.
 
-\begin{table}[H]
+\end{apartado}
+
+\begin{apartado}{Separación de muestras e información permitida}
+
+Antes de estudiar los resultados separamos a los hogares en dos grupos dentro de cada descuento recibido: \textbf{1\,039 para diseñar la propuesta y 446 para ponerla a prueba}. Los 446 quedaron fuera de todas las decisiones sobre qué datos usar, cómo hacer los cálculos y dónde fijar el umbral de consumo previo. Guardamos archivos de verificación para comprobar que esas decisiones se cerraron antes de abrir la evaluación final.
+
+Para elegir el descuento usamos el consumo registrado entre enero y mayo de 2015, antes de los descuentos de 2016. Solo pudimos usarlo en hogares que ya estaban conectados al terminar 2014 y tenían los cinco meses completos. Los demás formaron un grupo aparte; no confundimos la falta de datos con un consumo de cero. La información elegida precede las intervenciones y los anuncios de descuentos que aparecen en la documentación, aunque no podemos descartar expectativas anteriores que no quedaron registradas.
+
+El orden de las fechas evita usar información del futuro para decidir: \textbf{2015} sirve para elegir a quién dar cada descuento; en \textbf{2016} se aplican los precios de la figura \ref{fig:calendario} y se calcula el costo; en \textbf{2017} medimos el consumo posterior. Ni el consumo de 2016, ni el monitoreo posterior, ni la encuesta de finales de 2016 se usaron para crear la regla.
+
+\end{apartado}
+
+\begin{apartado}{Reglas candidatas, presupuesto y criterio de éxito}
+
+Para construir una regla fácil de aplicar, dividimos a los hogares según su consumo anterior. Entre los hogares usados para diseñarla, la mitad de quienes tenían historial comparable consumía menos de 6,2 m$^3$ al mes y la otra mitad más. Distinguimos así tres grupos: \emph{consumo bajo}, \emph{consumo alto} y \emph{sin historial comparable}. A cada uno se le podía asignar cualquiera de los tres calendarios; eso produce 27 combinaciones posibles. Para cada combinación estimamos cuánto se consumiría después y cuánto costaría el descuento. Usamos un procedimiento estadístico llamado AIPW, que combina los resultados observados gracias a la asignación aleatoria con predicciones hechas a partir de los datos previos. Los detalles se explican en el apartado siguiente \cite{dudik}.
+
+Decidimos de antemano cómo elegir. Primero, una regla debía mostrar un costo menor que el descuento moderado para todos, incluso al tener en cuenta la incertidumbre de la estimación. Entre las reglas que daban descuentos distintos según el grupo y cumplían ese límite, elegiríamos la de mayor consumo posterior estimado. Después la pondríamos a prueba con los 446 hogares reservados. Para afirmar que realmente mejoraba el consumo, exigimos que todo el intervalo de confianza del 95\% para la diferencia frente al descuento moderado quedara por encima de cero. Así una estimación positiva, por sí sola, no bastaba.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
 \centering\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\begin{tabular}{@{}p{4.4cm}p{9.1cm}@{}}
 \toprule
-Momento & Información o acción & Papel en el análisis\\
+Decisión fijada & Especificación\\
 \midrule
-Enero--mayo de 2015 & Uso histórico y conexión previa verificable & Predictores permitidos para la regla\\
-Enero--diciembre de 2016 & Tres calendarios asignados al azar; consumo mensual & Tratamiento y costo analítico de subsidio\\
-Enero--mayo de 2017 & Misma tarifa relativa en los tres brazos & Resultado principal, posterior al descuento\\
+Muestras & 1\,039 hogares para desarrollo; 446 reservados para una evaluación\\
+Información para la regla & Uso histórico comparable de enero--mayo de 2015; umbral de 6,2 m$^3$/mes\\
+Políticas candidatas & 27 asignaciones posibles de tres calendarios a tres segmentos\\
+Presupuesto & Costo analítico estimado de asignar el calendario 2 a todos, solo en desarrollo\\
+Comparación principal & Regla elegida frente a la mejor uniforme factible congelada en desarrollo\\
+Criterio de respaldo & IC individual del 95\% de la diferencia de uso por encima de cero y costo dentro del presupuesto con su incertidumbre\\
 \bottomrule
 \end{tabular}
-\caption{Secuencia temporal. El consumo de 2016, el monitoreo posterior y la encuesta de finales de 2016 nunca informan la asignación inicial.}
-\end{table}
+\captionof{table}{Resumen del protocolo fijado antes de abrir los 446 hogares reservados. El archivo de regla y el manifiesto de partición conservan huellas SHA-256 verificables en el repositorio.}
+\label{tab:protocolo}
+\end{minipage}
+\par\smallskip
 
-La mediana histórica en desarrollo fue 6,2 m$^3$/mes. La regla divide los hogares en \emph{bajo}, \emph{alto} y \emph{sin historial comparable}. Cada grupo puede recibir cualquiera de los tres calendarios: 27 reglas posibles. Un estimador AIPW calculó uso posterior y costo esperado de cada una, con predicciones auxiliares por brazo entrenadas en cinco pliegues. Se exigió que el límite superior unilateral del 95\% de la diferencia de costo respecto a la uniforme 2 no excediera cero. Entre reglas no uniformes elegibles se escogió la de mayor consumo posterior estimado. Estos criterios y el comparador principal quedaron escritos antes de abrir evaluación \cite{dudik}.
+\end{apartado}
 
-\subsection*{Qué estima exactamente la computadora}
+\begin{apartado}{Estimación del valor de cada política}
 
 Para cada hogar $i$, $A_i\in\{1,2,3\}$ es el calendario recibido, $X_i$ la información previa, $Y_i$ su uso posterior y $K_i$ el subsidio analítico calculado. Una regla $\pi(X_i)$ asigna uno de los tres brazos. Para cualquiera de los dos resultados $Z\in\{Y,K\}$, el valor de la regla se estima mediante
 \begin{equation}
@@ -122,17 +215,53 @@ Para cada hogar $i$, $A_i\in\{1,2,3\}$ es el calendario recibido, $X_i$ la infor
 \frac{\mathbf 1\{A_i=\pi(X_i)\}}{\widehat e_{A_i}}
 \bigl(Z_i-\widehat m_{A_i}(X_i)\bigr)\right].
 \end{equation}
-Aquí $\widehat m_a(X_i)$ es una predicción lineal entrenada por separado para el brazo $a$, con intercepto, consumo previo centrado e indicador de historial no comparable; $\widehat e_a$ es la proporción observada que recibió ese brazo, cercana a un tercio. El segundo término corrige la predicción con la diferencia observada en hogares que recibieron justamente el calendario que la regla les asignaría. En desarrollo, cada predicción se entrenó sin el hogar evaluado, mediante cinco pliegues. Para los 446 hogares reservados, los modelos se entrenaron solo con desarrollo. IPW, sin regresión auxiliar, fue una comprobación de método.
+En esta expresión, $\widehat m_a(X_i)$ predice el resultado de cada brazo con un modelo lineal que incluye intercepto, consumo previo centrado e indicador de historial no comparable. $\widehat e_a$ es la proporción que recibió ese brazo, cercana a un tercio. El segundo término corrige la predicción con lo observado en los hogares que sí recibieron el calendario que la regla les asignaría. Durante el desarrollo, cada predicción se hizo sin entrenar con el hogar evaluado, mediante cinco pliegues. Para evaluar a los 446 hogares reservados, entrenamos los modelos solo con los datos de desarrollo. Como comprobación usamos también IPW (ponderación por probabilidad inversa), que prescinde de la regresión auxiliar.
 
-El presupuesto base $B$ fue el valor estimado de $K$ si todos recibieran el calendario 2, calculado exclusivamente con desarrollo. Una regla era elegible cuando el límite superior unilateral aproximado del 95\% de $K(\pi)-K(2)$ no superaba cero. El filtro compara costos \emph{emparejados por hogar}; no convierte el costo estimado en una factura real ni garantiza la factibilidad de una implantación en otra comunidad. De las 27 candidatas, 12 pasaron el filtro, incluidas diez no uniformes. Solo entonces se seleccionó la candidata personalizada de mayor uso posterior estimado.
+Calculamos el presupuesto base $B$ solo con desarrollo: es el costo estimado si todos recibieran el calendario 2. Una regla podía competir si el límite superior unilateral aproximado del 95\% de $K(\pi)-K(2)$ no superaba cero. El filtro compara costos \emph{emparejados por hogar}. Aun si una regla lo supera, el costo sigue siendo una estimación y no garantiza que implementarla en otra comunidad sea factible. Después de aplicar el filtro, elegimos la candidata personalizada con mayor consumo posterior estimado.
 
-La candidata seleccionada fue \textbf{(2, 3, 2)}: calendario 2 para consumo previo bajo y para hogares sin historial comparable; calendario 3 para consumo previo alto. La mejor uniforme factible congelada fue \textbf{(2, 2, 2)}. La uniforme 3 también pasó el filtro de costo; la uniforme 1, no. La elección de una regla no uniforme como candidata no significa que superara ya a la uniforme 2: justamente se dejó esa cuestión para la muestra reservada.
+\end{apartado}
 
-En desarrollo, la candidata estimó 8,209 m$^3$/mes, apenas por debajo de los 8,241 de la uniforme 2. El costo analítico estimado fue 54\,892 frente a 133\,377 VND por hogar. Este resultado fue una \emph{decisión de qué regla someter a prueba}, no una prueba de que la personalización mejora el uso. La regla, el umbral de 6,2, el estimador y el comparador se guardaron con huellas SHA-256 antes de abrir los hogares reservados.
+\seccionmayor{RESULTADOS EN DESARROLLO}
 
-\section{Lo que revelaron los 446 hogares reservados}
+\begin{apartado}{Las diferencias medias iniciales}
 
-\begin{table}[H]
+Empezamos por una comparación sencilla: ¿cuánto consumieron después los hogares que habían recibido cada descuento? Entre los 1\,039 hogares usados para diseñar la regla, el promedio fue 8,05 m$^3$ mensuales en el grupo 1, 8,16 en el grupo 2 y 8,02 en el grupo 3. Las diferencias son pequeñas frente a la variación entre hogares; una prueba global dio $p=0,949$. Esto no significa que los tres calendarios produzcan exactamente el mismo resultado. Significa que, con estos datos, no podemos distinguir bien sus efectos y será difícil demostrar una ventaja de la personalización.
+
+Conviene mantener separadas tres cosas: \emph{consumo observado}, \emph{costo de descuento calculado} y \emph{bienestar}. El panel público permite estudiar las dos primeras. Más metros cúbicos de la red no demuestran por sí solos una mejora de salud ni un beneficio social neto. Tampoco contamos con costos operativos individuales para calcular la ganancia del operador.
+
+\end{apartado}
+
+\begin{apartado}{Elección de una candidata, no confirmación}
+
+De las 27 formas posibles de asignar los calendarios, 12 cumplieron nuestro límite de costo. Diez de ellas daban precios distintos a los tres tipos de hogar. Entre estas diez escogimos la que prometía el mayor consumo posterior según los datos de desarrollo. En este punto solo teníamos una propuesta para probar: todavía no sabíamos si funcionaría en otros hogares.
+
+La regla elegida se escribe \textbf{(2, 3, 2)}. Los números indican el calendario para los hogares con consumo previo bajo, alto y sin historial comparable, en ese orden. Así, daríamos el descuento moderado a los hogares con consumo previo bajo o sin datos comparables y ningún descuento a los de consumo previo alto. La comparación principal es \textbf{(2, 2, 2)}: descuento moderado para todos. Dar a todos el calendario 3, sin descuento, también cumplía el límite de costo. Dar a todos el calendario 1, con la mayor rebaja, lo superaba.
+
+En desarrollo, el consumo estimado de la candidata fue 8,209 m$^3$/mes, apenas por debajo de los 8,241 de la uniforme 2. Su costo analítico estimado fue 54\,892 VND frente a 133\,377 VND por hogar. La escogimos para una prueba independiente por su posición entre las reglas no uniformes que cumplían el presupuesto; esas cifras de desarrollo no demuestran una mejora. Antes de abrir los hogares reservados guardamos la regla, el umbral de 6,2, el estimador y el comparador con huellas SHA-256.
+
+\end{apartado}
+
+\seccionmayor{EVALUACIÓN RESERVADA}
+
+\begin{apartado}{A quién asignaría descuentos la regla}
+
+Aplicada a los hogares reservados, la regla daría el descuento moderado a los 181 con consumo histórico bajo y a los 50 sin historial comparable. Los otros 215, con consumo histórico alto, no recibirían descuento. En total, 231 de los 446 hogares, el 51,8\%, recibirían alguna rebaja (figura \ref{fig:asignacion}). La decisión se basa en uso pasado; no clasifica a las familias por ingreso, vulnerabilidad o necesidad.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.98\linewidth]{../outputs/fig_rule_assignment_d3.pdf}
+\captionof{figure}{Asignación de la regla congelada a los tres segmentos de la muestra reservada. La longitud de cada barra es el número de hogares; el color indica el calendario que la regla les habría asignado. Las cifras describen la distribución de segmentos, no un efecto causal.}
+\label{fig:asignacion}
+\end{minipage}
+\par\smallskip
+
+\end{apartado}
+
+\begin{apartado}{Valor estimado de cuatro políticas}
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
 \centering\small
 \begin{tabular}{@{}p{4.5cm}r r@{}}
 \toprule
@@ -144,26 +273,48 @@ Uniforme 3, factible & 8,57 [7,78; 9,41] & 0\\
 Uniforme 1, no factible & 7,96 [7,22; 8,68] & 326\,344 [297\,092; 355\,420]\\
 \bottomrule
 \end{tabular}
-\caption{Estimaciones AIPW e intervalos \emph{individuales} del 95\%. La factibilidad se fijó en desarrollo, antes de estos resultados.}
-\end{table}
+\captionof{table}{Estimaciones AIPW e intervalos \emph{individuales} del 95\%. La factibilidad se fijó en desarrollo, antes de estos resultados.}
+\end{minipage}
+\par\smallskip
 
-La diferencia de consumo entre la regla y la uniforme 2 fue \textbf{+0,466 m$^3$/mes por hogar}, pero su intervalo de confianza individual del 95\% fue \textbf{[--0,327; 1,260]}. El límite inferior está por debajo de cero. El valor $p$ individual fue 0,251; la corrección de Holm por las dos comparaciones con uniformes factibles dio $p=0,448$. Los intervalos individuales de la tabla y de las diferencias \textbf{no} son intervalos simultáneos corregidos por Holm. Frente a la uniforme 3, la diferencia fue +0,358 m$^3$/mes, intervalo [--0,214; 0,945], también compatible con cero.
+La pregunta principal es qué cambia frente a dar el descuento moderado a todos. La regla arroja \textbf{+0,466 m$^3$ por hogar y mes}: una diferencia que apunta a más consumo. Sin embargo, su intervalo de confianza individual del 95\% va de \textbf{--0,327 a +1,260}. Como el rango incluye cero y también valores negativos, los datos no permiten asegurar que el consumo haya aumentado. El valor $p$ individual fue 0,251 y el ajustado por Holm para las dos comparaciones factibles, 0,448. Los intervalos de la tabla corresponden a cada política por separado. Frente a no dar descuento a nadie, la diferencia fue +0,358 m$^3$/mes, con intervalo [--0,214; 0,945]; tampoco queda establecida una mejora.
 
-El límite que importaba había sido fijado antes de esta observación: la regla solo se consideraría respaldada si el intervalo individual del 95\% para la diferencia principal empezaba \emph{por encima} de cero y si el costo no excedía $B$ con su propia incertidumbre. La dirección positiva del punto estimado no satisface la primera condición. Se generaron 5\,000 remuestreos por hogar para los intervalos; los valores $p$ normales de las dos comparaciones de consumo con uniformes factibles se ajustaron por Holm. El segundo comparador impide omitir una alternativa de costo cero solo porque la regla parece favorable frente a la uniforme 2.
+El criterio previo exigía que el IC individual del 95\% de la diferencia principal quedara entero \emph{por encima} de cero y que el costo no excediera $B$ al considerar su incertidumbre. La estimación positiva no cumple la primera condición. Construimos los IC con 5\,000 remuestreos por hogar y ajustamos por Holm los valores $p$ normales de las dos comparaciones factibles. Incluimos la uniforme 3 porque ofrece una alternativa sin subsidio.
 
-\begin{figure}[H]
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
 \centering
-\includegraphics[width=\textwidth]{../outputs/fig_evaluation_policy.png}
-\caption{Valores fuera de muestra y costo analítico. Las líneas son intervalos individuales del 95\%, no garantías simultáneas.}
-\end{figure}
+\includegraphics[width=.94\linewidth]{../outputs/fig_policy_comparison_d3.pdf}
+\captionof{figure}{Costo analítico y consumo posterior estimados para cuatro políticas en 446 hogares. Las líneas muestran IC individuales del 95\%; la línea punteada marca el presupuesto fijado en desarrollo. La figura \ref{fig:diferencias} presenta la diferencia de consumo entre políticas.}
+\label{fig:politicas}
+\end{minipage}
+\par\smallskip
 
-El costo de la regla fue \textbf{87\,119 VND por hogar menor} que el de la uniforme 2 en evaluación, intervalo [--99\,958; --74\,971]. Contra el presupuesto estimado en desarrollo, de 133\,377 VND por hogar, la brecha fue --88\,117 VND. Al remuestrear ambas muestras independientemente, su límite superior unilateral del 95\% fue --77\,657 VND. La condición presupuestaria predefinida se cumple con holgura; la condición de mejora del consumo \textbf{no} se cumple.
+\end{apartado}
 
-\section{Pruebas de tensión: ¿cambia la lectura?}
+\begin{apartado}{La diferencia emparejada que responde la pregunta}
 
-La primera preocupación es el procesamiento de lecturas pequeñas. Si cada $0,5$ m$^3$ del panel se reemplaza por cero, sin afirmar que ese fue el valor real, la diferencia de consumo regla menos uniforme 2 pasa de +0,466 a +0,466 m$^3$/mes, con intervalo [--0,329; 1,255]. La segunda es el impacto de valores extremos: al limitar cada consumo mensual a 50 m$^3$, la diferencia es +0,473, intervalo [--0,350; 1,262]. En ambos casos el intervalo todavía cruza cero.
+La figura \ref{fig:diferencias} muestra las \emph{diferencias} frente a cada comparador factible. Ambos IC cruzan cero. El punto de +0,466 m$^3$/mes favorece a la regla frente al descuento moderado universal, pero no demuestra una mejora del consumo posterior.
 
-\begin{table}[H]
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.98\linewidth]{../outputs/fig_paired_differences_d3.pdf}
+\captionof{figure}{Diferencias emparejadas de consumo posterior: regla personalizada menos cada política uniforme factible. Puntos: estimación; líneas: IC \emph{individuales} del 95\%; línea vertical: diferencia nula. Los valores $p$ corregidos por Holm se informan en el texto y no transforman estos intervalos en simultáneos.}
+\label{fig:diferencias}
+\end{minipage}
+\par\smallskip
+
+En costo, la diferencia fue más clara. El subsidio analítico estimado de la regla fue \textbf{87\,119 VND menor por hogar} que el de la uniforme 2 en evaluación, con intervalo [--99\,958; --74\,971]. Frente al presupuesto de 133\,377 VND por hogar estimado en desarrollo, quedó --88\,117 VND por debajo. Al remuestrear ambas muestras de forma independiente, el límite superior unilateral del 95\% de esa brecha fue --77\,657 VND. La regla supera con holgura el filtro presupuestario; la mejora del consumo sigue sin demostrarse.
+
+\end{apartado}
+
+\seccionmayor{ANÁLISIS DE SENSIBILIDAD}
+
+¿Cambiaría la conclusión si tratáramos de otro modo las lecturas dudosas? Al reemplazar cada $0,5$ m$^3$ del panel por cero, sin asumir que ese fuera su valor verdadero, la diferencia estimada entre regla y uniforme 2 sigue en +0,466 m$^3$/mes; el intervalo es [--0,329; 1,255]. Si, en cambio, limitamos cada consumo mensual a 50 m$^3$ para reducir la influencia de los valores extremos, la diferencia es +0,473, con intervalo [--0,350; 1,262]. En los dos casos el intervalo cruza cero.
+
+\par\smallskip\noindent
+\begin{minipage}{\linewidth}
 \centering\small
 \begin{tabular}{@{}p{6.4cm}p{4cm}r@{}}
 \toprule
@@ -175,37 +326,39 @@ Consumo mensual limitado a 50 m$^3$ & +0,473 & --86\,773\\
 Créditos retroactivos posibles & +0,466 & --105\,235\\
 \bottomrule
 \end{tabular}
-\caption{Sensibilidades de la regla congelada. El presupuesto se recalcula en cada escenario; los créditos son hipotéticos.}
-\end{table}
+\captionof{table}{Sensibilidades de la regla congelada. El presupuesto se recalcula en cada escenario; los créditos son hipotéticos.}
+\end{minipage}
+\par\smallskip
 
-IPW, que prescinde de la regresión auxiliar, estimó 8,81 m$^3$/mes para la regla y 8,60 para la uniforme 2: una diferencia puntual de unos +0,21, menor que la AIPW. Los presupuestos alternativos de 75\% y 125\% de $B$ se usaron solo en desarrollo; bajo ambos siguió seleccionándose la misma candidata no uniforme, pero no se hicieron nuevas pruebas confirmatorias con el grupo reservado. Ninguna comprobación anterior transforma una diferencia imprecisa de consumo en una ventaja demostrada.
+La comprobación con IPW, que no usa regresión auxiliar, estimó 8,81 m$^3$/mes para la regla y 8,60 para la uniforme 2: una diferencia puntual cercana a +0,21, menor que la estimación AIPW. También probamos presupuestos de 75\% y 125\% de $B$, solo con los datos de desarrollo. En ambos casos se eligió la misma candidata no uniforme; no repetimos pruebas confirmatorias con los hogares reservados. Ninguna de estas comprobaciones convierte la diferencia imprecisa de consumo en una mejora demostrada.
 
-\section{Qué significa y qué no significa}
+\seccionmayor{INTERPRETACIÓN ECONÓMICA}
 
-En evaluación, la regla habría asignado algún descuento al \textbf{51,8\%} de hogares. A los 215 con consumo histórico alto les asignaría el calendario sin descuento; a los 181 con historial bajo y a los 50 sin historial comparable, el moderado. Esta es una distribución por \emph{uso pasado}, no por ingreso, vulnerabilidad o necesidad. Sin esas variables, no puede describirse como una política equitativa por definición.
+La regla habría ofrecido algún descuento al \textbf{51,8\%} de los hogares evaluados. Como muestra la figura \ref{fig:asignacion}, la selección depende del \emph{uso pasado}, no del ingreso, la vulnerabilidad o la necesidad. Por eso no podemos llamarla equitativa solo porque personaliza los descuentos.
 
-Una cuenta adicional traduce el consumo a facturación \emph{bruta teórica} de enero--mayo de 2017: con 5\,300 VND/m$^3$, serían aproximadamente 236\,697 VND por hogar bajo la regla, 224\,340 bajo la uniforme 2 y 227\,214 bajo la uniforme 3. Son los mismos metros cúbicos multiplicados por cinco meses y por la tarifa; \textbf{no son otra fuente de evidencia} y no representan cobros efectivamente observados ni beneficio neto.
+Podemos traducir el consumo a facturación \emph{bruta teórica} para enero--mayo de 2017. A 5\,300 VND/m$^3$, serían aproximadamente 236\,697 VND por hogar bajo la regla, 224\,340 con la uniforme 2 y 227\,214 con la uniforme 3. La cuenta multiplica los mismos metros cúbicos por cinco meses y por la tarifa: \textbf{no añade evidencia nueva}. Tampoco representa cobros observados ni beneficio neto.
 
-Estos resultados sugieren una pregunta más útil que ``¿cuál regla ganó?'': \textbf{¿qué se ganó realmente al gastar menos?} Se estimó un ahorro sustancial bajo la fórmula analítica, pero no una ganancia demostrada en el uso posterior. La uniforme 3 cuesta cero en este componente y tampoco fue superada con precisión en consumo. Con los datos actuales no hay fundamento para proclamar superior a la regla personalizada, ni para declarar que cualquier descuento carece de valor. Otros objetivos públicos podrían cambiar la elección, pero no fueron medidos aquí.
+La pregunta, entonces, no es solo cuánto se ahorró, sino \textbf{qué se obtuvo a cambio}. La fórmula muestra un ahorro considerable, pero no una mejora demostrada en el consumo posterior. La uniforme 3 no genera subsidio en este cálculo y tampoco fue superada con precisión en consumo. Los datos no permiten presentar la regla personalizada como superior ni concluir que cualquier descuento carezca de valor. Una política podría perseguir también equidad, salud u otros objetivos; aquí no contamos con medidas suficientes para juzgarlos.
 
 \Needspace{10\baselineskip}
-\section{Los límites que cambian la interpretación}
+\seccionmayor{LÍMITES DEL ESTUDIO}
 
 \begin{itemize}
 \item \textbf{Selección posterior a la asignación.} El panel público incluye 1\,485 de 1\,488 hogares originales. Los autores excluyeron tres después de observar consumos extremos; no puede reconstruirse su resultado por brazo. La inferencia no equivale exactamente a la población original aleatorizada.
 \item \textbf{Posible interferencia.} Los autores documentan posible intercambio de agua entre hogares. Si una política cambia la mezcla de subsidios en toda la comunidad, también podría cambiar el comportamiento de los vecinos. La evaluación fuera de muestra estima valor bajo la mezcla experimental y el supuesto de que esa interferencia no altere materialmente la comparación. AIPW no elimina el problema.
 \item \textbf{Incertidumbre de selección.} Los intervalos de evaluación condicionan en la regla y los modelos aprendidos en desarrollo. No recogen toda la variación de haber elegido entre 27 candidatas. Separar la muestra reduce el optimismo por selección, pero no vuelve exacta la inferencia.
+\item \textbf{Comparación de personalización y cobertura.} Comparamos la regla con descuentos uniformes, pero no con una política mixta que seleccionara al azar una proporción similar de hogares. Por tanto, no podemos separar por completo el valor de usar el consumo anterior del valor de ofrecer descuentos a menos hogares. Añadir ese contraste tras conocer la evaluación sería exploratorio y no modificaría la comparación confirmatoria.
 \item \textbf{Costo y bienestar incompletos.} El costo del subsidio es calculado, no un registro fiscal; faltan costos de operación, salud, bienestar, ingreso y preferencias. No es posible estimar rentabilidad de la empresa ni el beneficio social neto.
 \end{itemize}
 
+\seccionmayor{CONCLUSIONES}
+
+\textbf{Con esta evidencia, no recomendaríamos implementar la regla (2, 3, 2) afirmando que aumenta el consumo posterior.} La evaluación reservada no superó el umbral fijado de antemano. Sí podemos decir algo más limitado: bajo la fórmula de costo usada, la regla ofrece descuentos a menos hogares y reduce el subsidio analítico frente al descuento moderado para todos. Para decidir una política real haría falta definir a quién se quiere beneficiar, medir resultados sociales y estudiar qué ocurre con el intercambio de agua cuando cambia la proporción de vecinos subsidiados. El resultado es útil precisamente porque muestra tanto el ahorro estimado como lo que aún no podemos afirmar sobre el consumo.
+
 \clearpage
-\section{Una recomendación condicionada}
+\seccionmayor{APÉNDICE DE REPRODUCCIÓN}
 
-\textbf{No recomendar implementar la regla (2, 3, 2) con el argumento de que aumenta el uso posterior.} La evidencia independiente no superó el umbral que se fijó antes de evaluarla. Sí sería defendible decir que, bajo los supuestos de costo usados, concentra menos descuentos y reduce el gasto analítico frente a subsidiar moderadamente a todos. Una decisión real debería añadir un objetivo distributivo explícito, medir resultados sociales y evaluar cómo cambia el intercambio de agua cuando varía la proporción de vecinos subsidiados. La ausencia de una victoria estadística es parte del resultado, no un fallo que deba ocultarse.
-
-\section*{Apéndice: reproducción y referencias}
-
-El repositorio separa la procedencia, las consultas SQL, la selección de regla, la evaluación reservada y las figuras agregadas. Los datos de hogar no se republican. La secuencia se ejecuta desde la raíz del proyecto, tras instalar las dependencias del README:
+El repositorio separa la procedencia, las consultas SQL, la selección de regla, la evaluación reservada y las figuras agregadas. Los datos de hogar no se republican. Tras instalar las dependencias indicadas en el README, la secuencia de investigación se ejecuta desde la raíz del proyecto:
 
 \begin{quote}\small\ttfamily
 .venv/bin/python src/download.py\\
@@ -217,8 +370,19 @@ El repositorio separa la procedencia, las consultas SQL, la selección de regla,
 .venv/bin/python -m src.plot\_evaluation
 \end{quote}
 
-\noindent El archivo de regla congelada conserva una huella SHA-256 que el evaluador contrasta \emph{antes} de leer los hogares reservados. Los resultados y figuras públicos son agregados. El código permite reconstruirlos desde el paquete original con su licencia CC BY 4.0.
+\noindent La partición se documenta en \path{outputs/split_summary.json}. La regla y los parámetros fijados antes de evaluar están en \path{outputs/rule_frozen.json}. Este último conserva huellas SHA-256 del manifiesto y del protocolo que el evaluador contrasta \emph{antes} de leer los resultados reservados. Las cifras agregadas de evaluación se guardan en \path{outputs/evaluation_results.json}. El código permite reconstruirlas desde el paquete original con su licencia CC BY 4.0.
 
+Las cuatro figuras se generan desde resultados agregados, sin volver a estimar el experimento. Sus versiones D3, SVG y PDF y el informe se reconstruyen con:
+
+\begin{quote}\small\ttfamily
+python3 src/build\_report\_figures\_d3.py\\
+python3 src/export\_policy\_comparison\_d3.py\\
+tectonic --outdir docs docs/informe.tex
+\end{quote}
+
+\noindent La exportación estática requiere Playwright y Chrome o Chromium, como explica el README.
+
+\phantomsection\addcontentsline{toc}{section}{REFERENCIAS}
 {\small\raggedright
 \begin{thebibliography}{9}
 \bibitem{dojacoby} Do y Jacoby. \emph{Optimal Pricing of a New Utility Service: The Case of Piped Water in Vietnam}. Banco Mundial, 2020. \href{https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf}{Artículo completo}. \href{https://doi.org/10.5281/zenodo.10965745}{Datos y scripts: DOI 10.5281/zenodo.10965745}.

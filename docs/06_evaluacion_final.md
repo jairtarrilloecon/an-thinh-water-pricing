@@ -21,7 +21,9 @@ La regla supera **puntualmente** a la uniforme 2 en **0,47 m³ por hogar y mes**
 
 Frente a la uniforme 3, la diferencia puntual es **0,36 m³/mes**, IC individual **[−0,21; 0,95]**, *p* individual **0,224**, Holm **0,448**. Tampoco se demostró mejora frente a la alternativa sin subsidio. Un intervalo que contiene cero no prueba igualdad: diferencias beneficiosas o perjudiciales pequeñas siguen siendo compatibles con los datos.
 
-![Consumo posterior y costo de políticas](../outputs/fig_evaluation_policy.png)
+![Comparación de costo calculado y consumo posterior de cuatro políticas](../outputs/fig_policy_comparison_d3.png)
+
+[Explorar el gráfico interactivo](../outputs/fig_policy_comparison_d3.html). Las líneas muestran intervalos individuales del 95 % para cada política; la inferencia de la diferencia emparejada se presenta arriba.
 
 ## Costo, cobertura y decisión
 
@@ -52,10 +54,12 @@ El escenario de créditos **no** es una reconstrucción de pagos observados: apr
 
 Hay tres límites de identificación especialmente importantes. Primero, tres hogares fueron excluidos por los autores **después de la asignación** y no pueden reconstruirse con el paquete público, de modo que la muestra no es exactamente la población original aleatorizada. Segundo, hubo posible **intercambio de agua entre hogares**: cambiar el reparto de descuentos en toda la comunidad podría alterar resultados potenciales; AIPW no corrige esa interferencia. Tercero, los intervalos condicionan en la regla y los modelos aprendidos en desarrollo y no incorporan toda la incertidumbre de selección entre 27 candidatas. La conclusión se refiere a la mezcla experimental observada y a este caso, no a una implantación garantizada en otras comunidades.
 
+La comparación predefinida fue frente a políticas **uniformes**. No se evaluó una política mixta que eligiera al azar una proporción de hogares parecida al 51,8 % cubierto por la regla. Por ello, la evidencia no aísla cuánto de la reducción del costo procede de personalizar según consumo previo y cuánto de ofrecer descuentos a menos hogares. Un contraste añadido después de conocer la evaluación reservada sería exploratorio; no cambia el resultado confirmatorio presentado aquí.
+
 ## Conclusión económica
 
 El hallazgo no es que el descuento “fracasa”. Es que una regla de focalización basada únicamente en consumo histórico **redujo considerablemente el costo analítico estimado**, pero la muestra independiente **no mostró con suficiente precisión** que aumente el consumo posterior frente a repartir el descuento moderado o no subsidiar. Así se separan dos decisiones: ahorrar recursos y demostrar una mejora en el objetivo de uso. Si una entidad quisiera decidir una política real, necesitaría además resultados distributivos, bienestar y evidencia sobre cómo interactúan los hogares cuando cambia la mezcla de descuentos.
 
 ## Reproducción y fuente
 
-`outputs/evaluation_results.json` contiene solo agregados, intervalos y la huella de la regla. `src/evaluate_rule.py` comprueba la regla congelada **antes** de leer el grupo reservado, calcula estimadores y sensibilidades, y nunca optimiza una nueva regla con esos hogares. `src/plot_evaluation.py` genera la figura desde el JSON agregado. Fuente: Do y Jacoby, [paquete de réplica abierto](https://zenodo.org/records/10965745) y [estudio del Banco Mundial](https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf).
+`outputs/evaluation_results.json` contiene solo agregados, intervalos y la huella de la regla. `src/evaluate_rule.py` comprueba la regla congelada **antes** de leer el grupo reservado, calcula estimadores y sensibilidades, y nunca optimiza una nueva regla con esos hogares. `src/build_policy_comparison_d3.py` genera el gráfico interactivo desde ese JSON; `src/plot_evaluation.py` conserva la figura técnica. Fuente: Do y Jacoby, [paquete de réplica abierto](https://zenodo.org/records/10965745) y [estudio del Banco Mundial](https://documents1.worldbank.org/curated/en/321751586281645715/pdf/Optimal-Pricing-of-a-New-Utility-Service-The-Case-of-Piped-Water-in-Vietnam.pdf).

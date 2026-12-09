@@ -1,0 +1,15 @@
+category,label,metric,estimate,ci95_low,ci95_high,unit,interval_type
+policy,selected,post_use,8.931971664442425,8.109668318702264,9.753240519900828,m3/household/month,individual; not Holm-adjusted
+policy,selected,analytic_subsidy,45260.03193723485,37842.439367312494,53660.071636262735,VND/household,individual; not Holm-adjusted
+policy,uniform_1,post_use,7.955511321426285,7.222084538147413,8.682283520122303,m3/household/month,individual; not Holm-adjusted
+policy,uniform_1,analytic_subsidy,326344.06665069907,297092.18756731245,355419.9846813014,VND/household,individual; not Holm-adjusted
+policy,uniform_2,post_use,8.465671713113247,7.711228497969941,9.262412417759366,m3/household/month,individual; not Holm-adjusted
+policy,uniform_2,analytic_subsidy,132378.92585808906,120649.2558050536,144736.90954948694,VND/household,individual; not Holm-adjusted
+policy,uniform_3,post_use,8.574125282633402,7.776798902497978,9.405218507473009,m3/household/month,individual; not Holm-adjusted
+policy,uniform_3,analytic_subsidy,0.0,0.0,0.0,VND/household,individual; not Holm-adjusted
+difference,selected_minus_uniform_2,post_use,0.46629995132917884,-0.3268591757555403,1.259906093602794,m3/household/month,individual; not Holm-adjusted
+difference,selected_minus_uniform_2,analytic_subsidy,-87118.8939208542,-99958.32738843374,-74970.56919356436,VND/household,individual; not Holm-adjusted
+difference,selected_minus_uniform_3,post_use,0.357846381809025,-0.21448836668947924,0.9452652736651176,m3/household/month,individual; not Holm-adjusted
+difference,selected_minus_uniform_3,analytic_subsidy,45260.03193723485,37555.25141274036,53507.20421689588,VND/household,individual; not Holm-adjusted
+budget,uniform_2_development,analytic_subsidy,133377.4542467293,124678.33284136203,142883.96521610985,VND/household,individual; not Holm-adjusted
+budget_gap,selected_minus_budget,analytic_subsidy,-88117.42230949443,-100571.35210252392,-75684.94550671629,VND/household,individual; not Holm-adjusted
