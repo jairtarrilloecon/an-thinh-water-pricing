@@ -22,3 +22,6 @@ __pycache__/
 /outputs/fig_linkedin_summary.svg
 /docs/07_serie_linkedin.md
 /src/plot_editorial.py
+/src/build_cost_consumption_d3.py
+/src/cost_consumption_d3.js
+/src/cost_consumption_d3.template.html

@@ -6,12 +6,25 @@ import base64
 import json
 from pathlib import Path
 
-from build_cost_consumption_d3 import policy
-
-
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "outputs" / "evaluation_results.json"
 DESTINATION = ROOT / "outputs" / "fig_policy_comparison_d3.html"
+
+
+def policy(result: dict, key: str, label: str, color: str) -> dict:
+    entry = result["policies"][key]
+    return {
+        "id": key,
+        "label": label,
+        "color": color,
+        "cost": entry["cost_vnd_per_household_2016"]["estimate"] / 1000,
+        "cost_ci": [
+            value / 1000
+            for value in entry["cost_vnd_per_household_2016"]["ci95_individual"]
+        ],
+        "use": entry["outcome_m3_per_month"]["estimate"],
+        "use_ci": entry["outcome_m3_per_month"]["ci95_individual"],
+    }
 
 
 def build() -> Path:
