@@ -1,5 +1,7 @@
 # ¿A quién conviene ofrecer un descuento de agua?
 
+**Idioma:** Español · [English](README_EN.md)
+
 ![Costo calculado y consumo posterior de cuatro políticas, con intervalos de confianza](outputs/fig_policy_comparison_d3.png)
 
 [Ver gráfico interactivo (HTML para descargar y abrir)](outputs/fig_policy_comparison_d3.html) · [Leer el informe](docs/informe.pdf)
